@@ -1,0 +1,803 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project 3: Climate Data Analysis &mdash; Pandas Training Course</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=8d563738"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Project 4: Agricultural Analysis" href="project04-agriculture.html" />
+    <link rel="prev" title="Project 2: COVID-19 Analysis" href="project02-covid19.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Pandas Training Course
+              <img src="../_static/pandas_logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../installation.html#system-requirements">System Requirements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation.html#option-1-pip-installation">Option 1: pip Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation.html#option-2-conda-installation">Option 2: Conda Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation.html#option-3-environment-yml">Option 3: environment.yml</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation.html#verify-installation">Verify Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation.html#jupyter-notebook-setup">Jupyter Notebook Setup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation.html#vs-code-setup">VS Code Setup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../installation.html#troubleshooting">Troubleshooting</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../installation.html#common-issues">Common Issues</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Modules</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../modules/module01-introduction/index.html">Module 1: Introduction to Pandas</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module01-introduction/index.html#learning-objectives">Learning Objectives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module01-introduction/index.html#what-is-pandas">What is Pandas?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module01-introduction/index.html#why-pandas">Why Pandas?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module01-introduction/index.html#installation">Installation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module01-introduction/index.html#using-pip">Using pip</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module01-introduction/index.html#using-conda">Using conda</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module01-introduction/index.html#virtual-environments">Virtual Environments</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module01-introduction/index.html#creating-a-virtual-environment">Creating a virtual environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module01-introduction/index.html#installing-project-dependencies">Installing project dependencies</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module01-introduction/index.html#project-structure">Project Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module01-introduction/index.html#git-and-github-basics">Git and GitHub Basics</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module01-introduction/index.html#essential-git-commands">Essential Git commands</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module01-introduction/index.html#typical-workflow">Typical workflow</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module01-introduction/index.html#first-pandas-program">First Pandas Program</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module01-introduction/index.html#summary">Summary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module01-introduction/index.html#exercises">Exercises</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module01-introduction/index.html#further-reading">Further Reading</a><ul class="simple">
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../modules/module02-python-refresher/index.html">Module 2: Python Refresher</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module02-python-refresher/index.html#learning-objectives">Learning Objectives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module02-python-refresher/index.html#variables-and-data-types">Variables and Data Types</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module02-python-refresher/index.html#operators">Operators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module02-python-refresher/index.html#functions">Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module02-python-refresher/index.html#conditional-statements">Conditional Statements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module02-python-refresher/index.html#loops">Loops</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module02-python-refresher/index.html#for-loop"><code class="docutils literal notranslate"><span class="pre">for</span></code> loop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module02-python-refresher/index.html#while-loop"><code class="docutils literal notranslate"><span class="pre">while</span></code> loop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module02-python-refresher/index.html#list-comprehensions-essential-for-pandas">List comprehensions (essential for Pandas)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module02-python-refresher/index.html#lists">Lists</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module02-python-refresher/index.html#tuples-immutable-sequences">Tuples (immutable sequences)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module02-python-refresher/index.html#dictionaries">Dictionaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module02-python-refresher/index.html#sets">Sets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module02-python-refresher/index.html#file-handling">File Handling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module02-python-refresher/index.html#common-built-in-functions-for-data-work">Common Built-in Functions for Data Work</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module02-python-refresher/index.html#summary">Summary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module02-python-refresher/index.html#exercises">Exercises</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module02-python-refresher/index.html#further-reading">Further Reading</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../modules/module03-jupyter-notebook/index.html">Module 3: Jupyter Notebook</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module03-jupyter-notebook/index.html#learning-objectives">Learning Objectives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module03-jupyter-notebook/index.html#what-is-jupyter-notebook">What is Jupyter Notebook?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module03-jupyter-notebook/index.html#installation">Installation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module03-jupyter-notebook/index.html#starting-the-notebook-server">Starting the notebook server</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module03-jupyter-notebook/index.html#notebook-interface">Notebook Interface</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module03-jupyter-notebook/index.html#cell-modes">Cell modes</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module03-jupyter-notebook/index.html#markdown-cells">Markdown Cells</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module03-jupyter-notebook/index.html#keyboard-shortcuts">Keyboard Shortcuts</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module03-jupyter-notebook/index.html#command-mode-press-esc-first">Command mode (press <code class="docutils literal notranslate"><span class="pre">Esc</span></code> first)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module03-jupyter-notebook/index.html#edit-mode">Edit mode</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module03-jupyter-notebook/index.html#magic-commands">Magic Commands</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module03-jupyter-notebook/index.html#line-magics">Line magics (<code class="docutils literal notranslate"><span class="pre">%</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module03-jupyter-notebook/index.html#cell-magics">Cell magics (<code class="docutils literal notranslate"><span class="pre">%%</span></code>)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module03-jupyter-notebook/index.html#interactive-widgets">Interactive Widgets</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module03-jupyter-notebook/index.html#common-widget-types">Common widget types</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module03-jupyter-notebook/index.html#notebook-organisation">Notebook Organisation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module03-jupyter-notebook/index.html#best-practices">Best practices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module03-jupyter-notebook/index.html#collapsible-sections-myst">Collapsible sections (MyST)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module03-jupyter-notebook/index.html#exporting-notebooks">Exporting Notebooks</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../modules/module04-intro-pandas/index.html">Module 4: Introduction to Pandas</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module04-intro-pandas/index.html#learning-objectives">Learning Objectives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module04-intro-pandas/index.html#importing-pandas">Importing Pandas</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module04-intro-pandas/index.html#pandas-core-data-structures">Pandas Core Data Structures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module04-intro-pandas/index.html#series">Series</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module04-intro-pandas/index.html#creating-a-series">Creating a Series</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module04-intro-pandas/index.html#accessing-series-data">Accessing Series data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module04-intro-pandas/index.html#series-operations">Series operations</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module04-intro-pandas/index.html#dataframe">DataFrame</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module04-intro-pandas/index.html#creating-a-dataframe">Creating a DataFrame</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module04-intro-pandas/index.html#from-other-sources">From other sources</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module04-intro-pandas/index.html#the-index">The Index</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module04-intro-pandas/index.html#columns">Columns</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module04-intro-pandas/index.html#selecting-data">Selecting Data</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module04-intro-pandas/index.html#using-operator">Using <code class="docutils literal notranslate"><span class="pre">[]</span></code> operator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module04-intro-pandas/index.html#using-loc-label-based">Using <code class="docutils literal notranslate"><span class="pre">.loc[]</span></code> (label-based)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module04-intro-pandas/index.html#using-iloc-position-based">Using <code class="docutils literal notranslate"><span class="pre">.iloc[]</span></code> (position-based)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module04-intro-pandas/index.html#filtering-data">Filtering Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module04-intro-pandas/index.html#sorting-data">Sorting Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module04-intro-pandas/index.html#chaining-methods">chaining Methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module04-intro-pandas/index.html#summary">Summary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module04-intro-pandas/index.html#exercises">Exercises</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module04-intro-pandas/index.html#further-reading">Further Reading</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../modules/module05-reading-data/index.html">Module 5: Reading Data</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module05-reading-data/index.html#learning-objectives">Learning Objectives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module05-reading-data/index.html#introduction">Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module05-reading-data/index.html#reading-csv">Reading CSV</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module05-reading-data/index.html#basic-usage">Basic usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module05-reading-data/index.html#common-parameters">Common parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module05-reading-data/index.html#handling-common-csv-issues">Handling common CSV issues</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module05-reading-data/index.html#reading-excel">Reading Excel</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module05-reading-data/index.html#handling-nested-json">Handling nested JSON</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module05-reading-data/index.html#reading-sql">Reading SQL</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module05-reading-data/index.html#connection-strings">Connection strings</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module05-reading-data/index.html#reading-parquet">Reading Parquet</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../modules/module06-data-inspection/index.html">Module 6: Data Inspection</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module06-data-inspection/index.html#learning-objectives">Learning Objectives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module06-data-inspection/index.html#previewing-data">Previewing Data</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module06-data-inspection/index.html#head-first-n-rows"><code class="docutils literal notranslate"><span class="pre">head()</span></code> — First N rows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module06-data-inspection/index.html#tail-last-n-rows"><code class="docutils literal notranslate"><span class="pre">tail()</span></code> — Last N rows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module06-data-inspection/index.html#sample-random-rows"><code class="docutils literal notranslate"><span class="pre">sample()</span></code> — Random rows</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module06-data-inspection/index.html#shape-and-structure">Shape and Structure</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module06-data-inspection/index.html#shape-dimensions"><code class="docutils literal notranslate"><span class="pre">shape</span></code> — Dimensions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module06-data-inspection/index.html#columns-and-index"><code class="docutils literal notranslate"><span class="pre">columns</span></code> and <code class="docutils literal notranslate"><span class="pre">index</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module06-data-inspection/index.html#data-types">Data Types</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module06-data-inspection/index.html#dtypes-column-data-types"><code class="docutils literal notranslate"><span class="pre">dtypes</span></code> — Column data types</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module06-data-inspection/index.html#checking-and-converting-types">Checking and converting types</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module06-data-inspection/index.html#summary-information">Summary Information</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module06-data-inspection/index.html#info-concise-dataframe-summary"><code class="docutils literal notranslate"><span class="pre">info()</span></code> — Concise DataFrame summary</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module06-data-inspection/index.html#describe-summary-statistics"><code class="docutils literal notranslate"><span class="pre">describe()</span></code> — Summary statistics</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module06-data-inspection/index.html#memory-usage">Memory Usage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module06-data-inspection/index.html#detecting-missing-values">Detecting Missing Values</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module06-data-inspection/index.html#comparing-isna-vs-isnull">Comparing <code class="docutils literal notranslate"><span class="pre">isna()</span></code> vs <code class="docutils literal notranslate"><span class="pre">isnull()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module06-data-inspection/index.html#verifying-uniqueness">Verifying Uniqueness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module06-data-inspection/index.html#value-counts">Value Counts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module06-data-inspection/index.html#comprehensive-inspection-function">Comprehensive Inspection Function</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module06-data-inspection/index.html#summary">Summary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module06-data-inspection/index.html#exercises">Exercises</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module06-data-inspection/index.html#further-reading">Further Reading</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../modules/module07-data-cleaning/index.html">Module 7: Data Cleaning</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module07-data-cleaning/index.html#learning-objectives">Learning Objectives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module07-data-cleaning/index.html#handling-missing-values">Handling Missing Values</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module07-data-cleaning/index.html#detecting-missing-values">Detecting missing values</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module07-data-cleaning/index.html#removing-missing-values">Removing missing values</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module07-data-cleaning/index.html#filling-missing-values">Filling missing values</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module07-data-cleaning/index.html#interpolation">Interpolation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module07-data-cleaning/index.html#handling-duplicates">Handling Duplicates</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module07-data-cleaning/index.html#string-cleaning">String Cleaning</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module07-data-cleaning/index.html#commonly-needed-string-operations">Commonly needed string operations</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module07-data-cleaning/index.html#renaming-columns">Renaming Columns</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module07-data-cleaning/index.html#replacing-values">Replacing Values</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module07-data-cleaning/index.html#converting-data-types">Converting Data Types</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module07-data-cleaning/index.html#outlier-removal">Outlier Removal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module07-data-cleaning/index.html#complete-cleaning-pipeline">Complete Cleaning Pipeline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module07-data-cleaning/index.html#summary">Summary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module07-data-cleaning/index.html#exercises">Exercises</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module07-data-cleaning/index.html#further-reading">Further Reading</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../modules/module08-data-manipulation/index.html">Module 8: Data Manipulation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module08-data-manipulation/index.html#learning-objectives">Learning Objectives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module08-data-manipulation/index.html#loc-label-based-selection"><code class="docutils literal notranslate"><span class="pre">.loc[]</span></code> — Label-Based Selection</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module08-data-manipulation/index.html#row-selection">Row selection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module08-data-manipulation/index.html#row-and-column-selection">Row and column selection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module08-data-manipulation/index.html#boolean-conditions-with-loc">Boolean conditions with <code class="docutils literal notranslate"><span class="pre">.loc[]</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module08-data-manipulation/index.html#iloc-position-based-selection"><code class="docutils literal notranslate"><span class="pre">.iloc[]</span></code> — Position-Based Selection</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module08-data-manipulation/index.html#loc-vs-iloc-comparison"><code class="docutils literal notranslate"><span class="pre">.loc[]</span></code> vs <code class="docutils literal notranslate"><span class="pre">.iloc[]</span></code> comparison</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module08-data-manipulation/index.html#query-string-based-filtering"><code class="docutils literal notranslate"><span class="pre">.query()</span></code> — String-Based Filtering</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module08-data-manipulation/index.html#when-to-use-query-vs-boolean-indexing">When to use <code class="docutils literal notranslate"><span class="pre">.query()</span></code> vs boolean indexing</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module08-data-manipulation/index.html#boolean-indexing">Boolean Indexing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module08-data-manipulation/index.html#apply-apply-function-to-axis"><code class="docutils literal notranslate"><span class="pre">.apply()</span></code> — Apply Function to Axis</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module08-data-manipulation/index.html#apply-to-columns">Apply to columns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module08-data-manipulation/index.html#apply-to-rows-axis-1">Apply to rows (axis=1)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module08-data-manipulation/index.html#using-result-type">Using <code class="docutils literal notranslate"><span class="pre">result_type</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module08-data-manipulation/index.html#map-transform-series-values"><code class="docutils literal notranslate"><span class="pre">.map()</span></code> — Transform Series Values</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module08-data-manipulation/index.html#with-a-dictionary">With a dictionary</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module08-data-manipulation/index.html#with-a-function">With a function</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module08-data-manipulation/index.html#map-vs-apply"><code class="docutils literal notranslate"><span class="pre">.map()</span></code> vs <code class="docutils literal notranslate"><span class="pre">.apply()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module08-data-manipulation/index.html#replace-value-replacement"><code class="docutils literal notranslate"><span class="pre">.replace()</span></code> — Value Replacement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module08-data-manipulation/index.html#lambda-functions">Lambda Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module08-data-manipulation/index.html#advanced-apply-examples">Advanced <code class="docutils literal notranslate"><span class="pre">.apply()</span></code> Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module08-data-manipulation/index.html#performance-comparison">Performance Comparison</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module08-data-manipulation/index.html#summary">Summary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module08-data-manipulation/index.html#exercises">Exercises</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module08-data-manipulation/index.html#further-reading">Further Reading</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../modules/module09-aggregation/index.html">Module 9: Aggregation and Grouping</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module09-aggregation/index.html#learning-objectives">Learning Objectives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module09-aggregation/index.html#groupby-basics">GroupBy Basics</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module09-aggregation/index.html#grouping-by-a-single-column">Grouping by a single column</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module09-aggregation/index.html#grouping-by-multiple-columns">Grouping by multiple columns</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module09-aggregation/index.html#aggregate-functions">Aggregate Functions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module09-aggregation/index.html#single-aggregate">Single aggregate</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module09-aggregation/index.html#multiple-aggregates">Multiple aggregates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module09-aggregation/index.html#different-aggregates-per-column">Different aggregates per column</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module09-aggregation/index.html#named-aggregation-pandas-0-25">Named aggregation (Pandas 0.25+)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module09-aggregation/index.html#transform-and-filter">Transform and Filter</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module09-aggregation/index.html#transform-broadcast-group-statistics">Transform — broadcast group statistics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module09-aggregation/index.html#filter-keep-groups-based-on-condition">Filter — keep groups based on condition</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module09-aggregation/index.html#pivot-tables">Pivot Tables</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module09-aggregation/index.html#multi-level-pivot">Multi-level pivot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module09-aggregation/index.html#pivot-with-multiple-values">Pivot with multiple values</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module09-aggregation/index.html#crosstab">Crosstab</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module09-aggregation/index.html#normalised-crosstab">Normalised crosstab</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module09-aggregation/index.html#advanced-groupby">Advanced GroupBy</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module09-aggregation/index.html#custom-aggregation-functions">Custom aggregation functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module09-aggregation/index.html#grouping-with-categoricals">Grouping with categoricals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module09-aggregation/index.html#groupby-with-apply">GroupBy with <code class="docutils literal notranslate"><span class="pre">.apply()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module09-aggregation/index.html#practical-example-sales-dashboard">Practical Example: Sales Dashboard</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module09-aggregation/index.html#performance-tips">Performance Tips</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module09-aggregation/index.html#summary">Summary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module09-aggregation/index.html#exercises">Exercises</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module09-aggregation/index.html#further-reading">Further Reading</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../modules/module10-merge-join/index.html">Module 10: Merging and Joining Data</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module10-merge-join/index.html#learning-objectives">Learning Objectives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module10-merge-join/index.html#the-pd-merge-function">The <code class="docutils literal notranslate"><span class="pre">pd.merge()</span></code> Function</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module10-merge-join/index.html#types-of-joins">Types of Joins</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module10-merge-join/index.html#inner-join">Inner join</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module10-merge-join/index.html#left-join">Left join</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module10-merge-join/index.html#right-join">Right join</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module10-merge-join/index.html#outer-join-full-outer">Outer join (full outer)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module10-merge-join/index.html#join-types-visualised">Join Types Visualised</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module10-merge-join/index.html#merging-on-different-column-names">Merging on Different Column Names</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module10-merge-join/index.html#merging-on-multiple-columns">Merging on Multiple Columns</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module10-merge-join/index.html#handling-overlapping-column-names">Handling Overlapping Column Names</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module10-merge-join/index.html#index-based-merge-with-join">Index-Based Merge with <code class="docutils literal notranslate"><span class="pre">.join()</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module10-merge-join/index.html#joining-on-index-with-a-column-from-another">Joining on index with a column from another</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module10-merge-join/index.html#pd-concat-concatenating-along-an-axis"><code class="docutils literal notranslate"><span class="pre">pd.concat()</span></code> — Concatenating Along an Axis</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module10-merge-join/index.html#row-wise-concatenation-stacking">Row-wise concatenation (stacking)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module10-merge-join/index.html#column-wise-concatenation">Column-wise concatenation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module10-merge-join/index.html#handling-index-labels">Handling index labels</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module10-merge-join/index.html#appending-data">Appending Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module10-merge-join/index.html#one-to-many-and-many-to-many-relationships">One-to-Many and Many-to-Many Relationships</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module10-merge-join/index.html#one-to-many-merge">One-to-many merge</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module10-merge-join/index.html#many-to-many-merge">Many-to-many merge</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module10-merge-join/index.html#validating-merge-relationships">Validating Merge Relationships</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module10-merge-join/index.html#practical-example-sales-data-warehouse">Practical Example: Sales Data Warehouse</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module10-merge-join/index.html#summary">Summary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module10-merge-join/index.html#exercises">Exercises</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module10-merge-join/index.html#further-reading">Further Reading</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../modules/module11-time-series/index.html">Module 11: Time Series Analysis</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module11-time-series/index.html#learning-objectives">Learning Objectives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module11-time-series/index.html#datetime-basics">DateTime Basics</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module11-time-series/index.html#creating-timestamps">Creating Timestamps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module11-time-series/index.html#parsing-dates-in-dataframes">Parsing dates in DataFrames</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module11-time-series/index.html#creating-date-ranges">Creating Date Ranges</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module11-time-series/index.html#common-frequency-aliases">Common frequency aliases</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module11-time-series/index.html#time-based-indexing">Time-Based Indexing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module11-time-series/index.html#resampling">Resampling</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module11-time-series/index.html#downsampling-higher-lower-frequency">Downsampling (higher → lower frequency)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module11-time-series/index.html#upsampling-lower-higher-frequency">Upsampling (lower → higher frequency)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module11-time-series/index.html#custom-resampling-functions">Custom resampling functions</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module11-time-series/index.html#rolling-statistics-and-moving-averages">Rolling Statistics and Moving Averages</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module11-time-series/index.html#simple-moving-average">Simple moving average</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module11-time-series/index.html#rolling-with-min-periods">Rolling with min_periods</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module11-time-series/index.html#other-rolling-statistics">Other rolling statistics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module11-time-series/index.html#expanding-windows">Expanding windows</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module11-time-series/index.html#exponentially-weighted-moving-average-ewma">Exponentially Weighted Moving Average (EWMA)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module11-time-series/index.html#time-zones">Time Zones</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module11-time-series/index.html#shift-and-lag">Shift and Lag</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module11-time-series/index.html#seasonal-analysis">Seasonal Analysis</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module11-time-series/index.html#extracting-date-components">Extracting date components</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module11-time-series/index.html#seasonal-decomposition">Seasonal decomposition</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module11-time-series/index.html#group-by-seasonal-period">Group by seasonal period</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module11-time-series/index.html#practical-example-climate-data-analysis">Practical Example: Climate Data Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module11-time-series/index.html#performance-considerations">Performance Considerations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module11-time-series/index.html#summary">Summary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module11-time-series/index.html#exercises">Exercises</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module11-time-series/index.html#further-reading">Further Reading</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../modules/module12-visualization/index.html">Module 12: Data Visualization with Pandas</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module12-visualization/index.html#learning-objectives">Learning Objectives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module12-visualization/index.html#matplotlib-setup">Matplotlib Setup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module12-visualization/index.html#line-charts">Line Charts</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module12-visualization/index.html#multiple-lines">Multiple lines</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module12-visualization/index.html#customising-line-styles">Customising line styles</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module12-visualization/index.html#scatter-plots">Scatter Plots</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module12-visualization/index.html#colour-coded-scatter">Colour-coded scatter</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module12-visualization/index.html#histograms">Histograms</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module12-visualization/index.html#multiple-histograms">Multiple histograms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module12-visualization/index.html#density-plot-kde">Density plot (KDE)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module12-visualization/index.html#bar-charts">Bar Charts</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module12-visualization/index.html#horizontal-bar-chart">Horizontal bar chart</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module12-visualization/index.html#grouped-bar-chart">Grouped bar chart</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module12-visualization/index.html#stacked-bar-chart">Stacked bar chart</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module12-visualization/index.html#box-plots">Box Plots</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module12-visualization/index.html#using-pandas-plot-box">Using Pandas <code class="docutils literal notranslate"><span class="pre">.plot.box()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module12-visualization/index.html#pie-charts">Pie Charts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module12-visualization/index.html#area-charts">Area Charts</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module12-visualization/index.html#stacked-area-for-composition">Stacked area for composition</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module12-visualization/index.html#subplots">Subplots</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module12-visualization/index.html#automatic-subplots-per-column">Automatic subplots per column</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module12-visualization/index.html#manual-subplots-with-matplotlib">Manual subplots with Matplotlib</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module12-visualization/index.html#saving-figures">Saving Figures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module12-visualization/index.html#complete-example-exploratory-dashboard">Complete Example: Exploratory Dashboard</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module12-visualization/index.html#summary">Summary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module12-visualization/index.html#exercises">Exercises</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module12-visualization/index.html#further-reading">Further Reading</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../modules/module13-advanced-pandas/index.html">Module 13: Advanced Pandas</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module13-advanced-pandas/index.html#learning-objectives">Learning Objectives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module13-advanced-pandas/index.html#multiindex-hierarchical-indexing">MultiIndex (Hierarchical Indexing)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module13-advanced-pandas/index.html#creating-a-multiindex">Creating a MultiIndex</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module13-advanced-pandas/index.html#creating-from-a-tuple-index">Creating from a tuple index</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module13-advanced-pandas/index.html#creating-with-set-index">Creating with <code class="docutils literal notranslate"><span class="pre">set_index()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module13-advanced-pandas/index.html#indexing-with-multiindex">Indexing with MultiIndex</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module13-advanced-pandas/index.html#sorting-with-multiindex">Sorting with MultiIndex</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module13-advanced-pandas/index.html#unstack-and-stack">Unstack and stack</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module13-advanced-pandas/index.html#multi-level-columns">Multi-level columns</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module13-advanced-pandas/index.html#window-functions">Window Functions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module13-advanced-pandas/index.html#custom-rolling-window-functions">Custom rolling window functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module13-advanced-pandas/index.html#weighted-moving-average">Weighted moving average</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module13-advanced-pandas/index.html#expanding-window-operations">Expanding window operations</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module13-advanced-pandas/index.html#categorical-data">Categorical Data</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module13-advanced-pandas/index.html#creating-categorical-data">Creating categorical data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module13-advanced-pandas/index.html#working-with-categories">Working with categories</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module13-advanced-pandas/index.html#memory-comparison">Memory comparison</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module13-advanced-pandas/index.html#performance-optimization">Performance Optimization</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module13-advanced-pandas/index.html#vectorisation">Vectorisation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module13-advanced-pandas/index.html#using-values-or-to-numpy">Using <code class="docutils literal notranslate"><span class="pre">.values</span></code> or <code class="docutils literal notranslate"><span class="pre">.to_numpy()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module13-advanced-pandas/index.html#using-numba-for-compiled-operations">Using numba for compiled operations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module13-advanced-pandas/index.html#using-itertuples-instead-of-iterrows">Using <code class="docutils literal notranslate"><span class="pre">itertuples()</span></code> instead of <code class="docutils literal notranslate"><span class="pre">iterrows()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module13-advanced-pandas/index.html#memory-optimization">Memory Optimization</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module13-advanced-pandas/index.html#efficient-dtypes">Efficient dtypes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module13-advanced-pandas/index.html#reading-data-in-chunks">Reading data in chunks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module13-advanced-pandas/index.html#using-pd-read-csv-optimisations">Using <code class="docutils literal notranslate"><span class="pre">pd.read_csv()</span></code> optimisations</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module13-advanced-pandas/index.html#practical-example-optimising-a-data-pipeline">Practical Example: Optimising a Data Pipeline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module13-advanced-pandas/index.html#summary">Summary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module13-advanced-pandas/index.html#exercises">Exercises</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module13-advanced-pandas/index.html#further-reading">Further Reading</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../modules/module14-real-world-projects/index.html">Module 14: Real-World Projects</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module14-real-world-projects/index.html#learning-objectives">Learning Objectives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module14-real-world-projects/index.html#project-1-sales-dashboard">Project 1: Sales Dashboard</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module14-real-world-projects/index.html#deliverables">Deliverables</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module14-real-world-projects/index.html#project-2-covid-19-analysis">Project 2: COVID-19 Analysis</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module14-real-world-projects/index.html#id1">Deliverables</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module14-real-world-projects/index.html#project-3-climate-data-analysis">Project 3: Climate Data Analysis</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module14-real-world-projects/index.html#id2">Deliverables</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module14-real-world-projects/index.html#project-4-agriculture-data-analysis">Project 4: Agriculture Data Analysis</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module14-real-world-projects/index.html#id3">Deliverables</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module14-real-world-projects/index.html#project-5-remote-sensing-vegetation-analysis">Project 5: Remote Sensing Vegetation Analysis</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module14-real-world-projects/index.html#id4">Deliverables</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module14-real-world-projects/index.html#project-6-water-resources-analysis">Project 6: Water Resources Analysis</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module14-real-world-projects/index.html#id5">Deliverables</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module14-real-world-projects/index.html#project-7-land-cover-change-detection">Project 7: Land Cover Change Detection</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module14-real-world-projects/index.html#id6">Deliverables</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module14-real-world-projects/index.html#project-8-population-analysis">Project 8: Population Analysis</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module14-real-world-projects/index.html#id7">Deliverables</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module14-real-world-projects/index.html#how-to-approach-each-project">How to Approach Each Project</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module14-real-world-projects/index.html#summary">Summary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module14-real-world-projects/index.html#further-reading">Further Reading</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../modules/module15-exercises/index.html">Module 15: Exercises and Practice</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module15-exercises/index.html#learning-objectives">Learning Objectives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module15-exercises/index.html#exercise-types">Exercise Types</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module15-exercises/index.html#practice-questions">Practice Questions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module15-exercises/index.html#module-12-introduction-and-python-refresher">Module 1–2: Introduction and Python Refresher</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module15-exercises/index.html#module-34-jupyter-and-pandas-basics">Module 3–4: Jupyter and Pandas Basics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module15-exercises/index.html#module-56-reading-data-and-inspection">Module 5–6: Reading Data and Inspection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module15-exercises/index.html#module-78-data-cleaning-and-manipulation">Module 7–8: Data Cleaning and Manipulation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module15-exercises/index.html#module-910-aggregation-and-merging">Module 9–10: Aggregation and Merging</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module15-exercises/index.html#module-1112-time-series-and-visualization">Module 11–12: Time Series and Visualization</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module15-exercises/index.html#coding-exercises">Coding Exercises</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module15-exercises/index.html#exercise-1-dataframe-basics">Exercise 1: DataFrame Basics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module15-exercises/index.html#exercise-2-groupby-operations">Exercise 2: GroupBy Operations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module15-exercises/index.html#exercise-3-data-cleaning">Exercise 3: Data Cleaning</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module15-exercises/index.html#exercise-4-merge-and-join">Exercise 4: Merge and Join</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module15-exercises/index.html#exercise-5-time-series">Exercise 5: Time Series</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module15-exercises/index.html#exercise-6-visualization">Exercise 6: Visualization</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module15-exercises/index.html#challenge-problems">Challenge Problems</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module15-exercises/index.html#challenge-1-sales-analysis-pipeline">Challenge 1: Sales Analysis Pipeline</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module15-exercises/index.html#challenge-2-multi-dataset-merger">Challenge 2: Multi-Dataset Merger</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module15-exercises/index.html#challenge-3-weather-anomaly-detection">Challenge 3: Weather Anomaly Detection</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module15-exercises/index.html#quizzes">Quizzes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module15-exercises/index.html#quiz-1-fundamentals">Quiz 1: Fundamentals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module15-exercises/index.html#quiz-2-data-manipulation">Quiz 2: Data Manipulation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module15-exercises/index.html#quiz-3-advanced-topics">Quiz 3: Advanced Topics</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module15-exercises/index.html#assignments">Assignments</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module15-exercises/index.html#assignment-1-customer-churn-analysis">Assignment 1: Customer Churn Analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module15-exercises/index.html#assignment-2-financial-portfolio-analysis">Assignment 2: Financial Portfolio Analysis</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module15-exercises/index.html#solutions">Solutions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module15-exercises/index.html#accessing-solutions">Accessing Solutions</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module15-exercises/index.html#summary">Summary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module15-exercises/index.html#further-reading">Further Reading</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../modules/module16-capstone/index.html">Module 16: Capstone Project</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module16-capstone/index.html#learning-objectives">Learning Objectives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module16-capstone/index.html#project-overview">Project Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module16-capstone/index.html#phase-1-project-selection">Phase 1: Project Selection</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module16-capstone/index.html#recommended-project-themes">Recommended Project Themes</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module16-capstone/index.html#phase-2-data-collection">Phase 2: Data Collection</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module16-capstone/index.html#public-data-sources">Public Data Sources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module16-capstone/index.html#data-requirements">Data Requirements</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module16-capstone/index.html#phase-3-data-cleaning">Phase 3: Data Cleaning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module16-capstone/index.html#phase-4-exploratory-data-analysis-eda">Phase 4: Exploratory Data Analysis (EDA)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module16-capstone/index.html#phase-5-data-transformation-and-analysis">Phase 5: Data Transformation and Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module16-capstone/index.html#phase-6-visualisation">Phase 6: Visualisation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module16-capstone/index.html#phase-7-statistical-summaries">Phase 7: Statistical Summaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module16-capstone/index.html#phase-8-documentation">Phase 8: Documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module16-capstone/index.html#jupyter-notebook-structure">Jupyter Notebook Structure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module16-capstone/index.html#readme-md">README.md</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module16-capstone/index.html#phase-9-github-publication">Phase 9: GitHub Publication</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module16-capstone/index.html#step-1-create-a-repository">Step 1: Create a Repository</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module16-capstone/index.html#step-2-repository-structure">Step 2: Repository Structure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modules/module16-capstone/index.html#step-3-best-practices">Step 3: Best Practices</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module16-capstone/index.html#rubric">Rubric</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module16-capstone/index.html#final-checklist">Final Checklist</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module16-capstone/index.html#summary">Summary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../modules/module16-capstone/index.html#further-reading">Further Reading</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Exercises</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../exercises/index.html">Exercises</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/index.html#exercise-types">Exercise Types</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/index.html#exercise-index">Exercise Index</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../exercises/index.html#tips-for-success">Tips for Success</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Projects</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Real-World Projects</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="index.html#project-list">Project List</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="project01-sales.html">Project 1: Sales Dashboard</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="project01-sales.html#problem-statement">Problem Statement</a></li>
+<li class="toctree-l4"><a class="reference internal" href="project01-sales.html#learning-objectives">Learning Objectives</a></li>
+<li class="toctree-l4"><a class="reference internal" href="project01-sales.html#dataset">Dataset</a></li>
+<li class="toctree-l4"><a class="reference internal" href="project01-sales.html#deliverables">Deliverables</a></li>
+<li class="toctree-l4"><a class="reference internal" href="project01-sales.html#solution-approach">Solution Approach</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="project02-covid19.html">Project 2: COVID-19 Analysis</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="project02-covid19.html#problem-statement">Problem Statement</a></li>
+<li class="toctree-l4"><a class="reference internal" href="project02-covid19.html#learning-objectives">Learning Objectives</a></li>
+<li class="toctree-l4"><a class="reference internal" href="project02-covid19.html#dataset">Dataset</a></li>
+<li class="toctree-l4"><a class="reference internal" href="project02-covid19.html#deliverables">Deliverables</a></li>
+</ul>
+</li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Project 3: Climate Data Analysis</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#problem-statement">Problem Statement</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#learning-objectives">Learning Objectives</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#dataset">Dataset</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#deliverables">Deliverables</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="project04-agriculture.html">Project 4: Agricultural Analysis</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="project04-agriculture.html#problem-statement">Problem Statement</a></li>
+<li class="toctree-l4"><a class="reference internal" href="project04-agriculture.html#learning-objectives">Learning Objectives</a></li>
+<li class="toctree-l4"><a class="reference internal" href="project04-agriculture.html#dataset">Dataset</a></li>
+<li class="toctree-l4"><a class="reference internal" href="project04-agriculture.html#deliverables">Deliverables</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="project05-remote-sensing.html">Project 5: Remote Sensing Vegetation Analysis</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="project05-remote-sensing.html#problem-statement">Problem Statement</a></li>
+<li class="toctree-l4"><a class="reference internal" href="project05-remote-sensing.html#learning-objectives">Learning Objectives</a></li>
+<li class="toctree-l4"><a class="reference internal" href="project05-remote-sensing.html#dataset">Dataset</a></li>
+<li class="toctree-l4"><a class="reference internal" href="project05-remote-sensing.html#deliverables">Deliverables</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="project06-water-resources.html">Project 6: Water Resource Monitoring</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="project06-water-resources.html#problem-statement">Problem Statement</a></li>
+<li class="toctree-l4"><a class="reference internal" href="project06-water-resources.html#learning-objectives">Learning Objectives</a></li>
+<li class="toctree-l4"><a class="reference internal" href="project06-water-resources.html#dataset">Dataset</a></li>
+<li class="toctree-l4"><a class="reference internal" href="project06-water-resources.html#deliverables">Deliverables</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="project07-land-cover.html">Project 7: Land Cover Change Analysis</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="project07-land-cover.html#problem-statement">Problem Statement</a></li>
+<li class="toctree-l4"><a class="reference internal" href="project07-land-cover.html#learning-objectives">Learning Objectives</a></li>
+<li class="toctree-l4"><a class="reference internal" href="project07-land-cover.html#dataset">Dataset</a></li>
+<li class="toctree-l4"><a class="reference internal" href="project07-land-cover.html#deliverables">Deliverables</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="project08-population.html">Project 8: Population Analysis</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="project08-population.html#problem-statement">Problem Statement</a></li>
+<li class="toctree-l4"><a class="reference internal" href="project08-population.html#learning-objectives">Learning Objectives</a></li>
+<li class="toctree-l4"><a class="reference internal" href="project08-population.html#dataset">Dataset</a></li>
+<li class="toctree-l4"><a class="reference internal" href="project08-population.html#deliverables">Deliverables</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#project-overview">Project Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#project-structure">Project Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#how-to-use">How to Use</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../faq.html#general">General</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../faq.html#technical">Technical</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../faq.html#pandas">Pandas</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../faq.html#course-content">Course Content</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Pandas Training Course</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Real-World Projects</a></li>
+      <li class="breadcrumb-item active">Project 3: Climate Data Analysis</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/projects/project03-climate.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="project-3-climate-data-analysis">
+<h1>Project 3: Climate Data Analysis<a class="headerlink" href="#project-3-climate-data-analysis" title="Link to this heading"></a></h1>
+<p><strong>Domain:</strong> Environment | <strong>Difficulty:</strong> Intermediate</p>
+<section id="problem-statement">
+<h2>Problem Statement<a class="headerlink" href="#problem-statement" title="Link to this heading"></a></h2>
+<p>Analyze global temperature anomalies to identify warming trends across continents and decades using real-world climate data.</p>
+</section>
+<section id="learning-objectives">
+<h2>Learning Objectives<a class="headerlink" href="#learning-objectives" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Combine and reshape multi-file datasets</p></li>
+<li><p>Perform time series decomposition</p></li>
+<li><p>Calculate trend lines using linear regression</p></li>
+<li><p>Create publication-quality visualizations</p></li>
+</ul>
+</section>
+<section id="dataset">
+<h2>Dataset<a class="headerlink" href="#dataset" title="Link to this heading"></a></h2>
+<p>Monthly temperature anomaly data for multiple countries and continents spanning several decades.</p>
+</section>
+<section id="deliverables">
+<h2>Deliverables<a class="headerlink" href="#deliverables" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>Python script with modular functions</p></li>
+<li><p>Trend analysis visualizations</p></li>
+<li><p>Decadal and continental comparison charts</p></li>
+<li><p>Statistical summary report</p></li>
+</ol>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="project02-covid19.html" class="btn btn-neutral float-left" title="Project 2: COVID-19 Analysis" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="project04-agriculture.html" class="btn btn-neutral float-right" title="Project 4: Agricultural Analysis" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Pandas Training Course.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,1240 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Module 11: Time Series Analysis &mdash; Pandas Training Course</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=8d563738"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Module 12: Data Visualization with Pandas" href="../module12-visualization/index.html" />
+    <link rel="prev" title="Module 10: Merging and Joining Data" href="../module10-merge-join/index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Pandas Training Course
+              <img src="../../_static/pandas_logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../installation.html">Installation Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../installation.html#system-requirements">System Requirements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../installation.html#option-1-pip-installation">Option 1: pip Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../installation.html#option-2-conda-installation">Option 2: Conda Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../installation.html#option-3-environment-yml">Option 3: environment.yml</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../installation.html#verify-installation">Verify Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../installation.html#jupyter-notebook-setup">Jupyter Notebook Setup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../installation.html#vs-code-setup">VS Code Setup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../installation.html#troubleshooting">Troubleshooting</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../installation.html#common-issues">Common Issues</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Modules</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../module01-introduction/index.html">Module 1: Introduction to Pandas</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../module01-introduction/index.html#learning-objectives">Learning Objectives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module01-introduction/index.html#what-is-pandas">What is Pandas?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module01-introduction/index.html#why-pandas">Why Pandas?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module01-introduction/index.html#installation">Installation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../module01-introduction/index.html#using-pip">Using pip</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../module01-introduction/index.html#using-conda">Using conda</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../module01-introduction/index.html#virtual-environments">Virtual Environments</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../module01-introduction/index.html#creating-a-virtual-environment">Creating a virtual environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../module01-introduction/index.html#installing-project-dependencies">Installing project dependencies</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../module01-introduction/index.html#project-structure">Project Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module01-introduction/index.html#git-and-github-basics">Git and GitHub Basics</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../module01-introduction/index.html#essential-git-commands">Essential Git commands</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../module01-introduction/index.html#typical-workflow">Typical workflow</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../module01-introduction/index.html#first-pandas-program">First Pandas Program</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module01-introduction/index.html#summary">Summary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module01-introduction/index.html#exercises">Exercises</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module01-introduction/index.html#further-reading">Further Reading</a><ul class="simple">
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../module02-python-refresher/index.html">Module 2: Python Refresher</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../module02-python-refresher/index.html#learning-objectives">Learning Objectives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module02-python-refresher/index.html#variables-and-data-types">Variables and Data Types</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module02-python-refresher/index.html#operators">Operators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module02-python-refresher/index.html#functions">Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module02-python-refresher/index.html#conditional-statements">Conditional Statements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module02-python-refresher/index.html#loops">Loops</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../module02-python-refresher/index.html#for-loop"><code class="docutils literal notranslate"><span class="pre">for</span></code> loop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../module02-python-refresher/index.html#while-loop"><code class="docutils literal notranslate"><span class="pre">while</span></code> loop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../module02-python-refresher/index.html#list-comprehensions-essential-for-pandas">List comprehensions (essential for Pandas)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../module02-python-refresher/index.html#lists">Lists</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module02-python-refresher/index.html#tuples-immutable-sequences">Tuples (immutable sequences)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module02-python-refresher/index.html#dictionaries">Dictionaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module02-python-refresher/index.html#sets">Sets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module02-python-refresher/index.html#file-handling">File Handling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module02-python-refresher/index.html#common-built-in-functions-for-data-work">Common Built-in Functions for Data Work</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module02-python-refresher/index.html#summary">Summary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module02-python-refresher/index.html#exercises">Exercises</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module02-python-refresher/index.html#further-reading">Further Reading</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../module03-jupyter-notebook/index.html">Module 3: Jupyter Notebook</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../module03-jupyter-notebook/index.html#learning-objectives">Learning Objectives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module03-jupyter-notebook/index.html#what-is-jupyter-notebook">What is Jupyter Notebook?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module03-jupyter-notebook/index.html#installation">Installation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../module03-jupyter-notebook/index.html#starting-the-notebook-server">Starting the notebook server</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../module03-jupyter-notebook/index.html#notebook-interface">Notebook Interface</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../module03-jupyter-notebook/index.html#cell-modes">Cell modes</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../module03-jupyter-notebook/index.html#markdown-cells">Markdown Cells</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module03-jupyter-notebook/index.html#keyboard-shortcuts">Keyboard Shortcuts</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../module03-jupyter-notebook/index.html#command-mode-press-esc-first">Command mode (press <code class="docutils literal notranslate"><span class="pre">Esc</span></code> first)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../module03-jupyter-notebook/index.html#edit-mode">Edit mode</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../module03-jupyter-notebook/index.html#magic-commands">Magic Commands</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../module03-jupyter-notebook/index.html#line-magics">Line magics (<code class="docutils literal notranslate"><span class="pre">%</span></code>)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../module03-jupyter-notebook/index.html#cell-magics">Cell magics (<code class="docutils literal notranslate"><span class="pre">%%</span></code>)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../module03-jupyter-notebook/index.html#interactive-widgets">Interactive Widgets</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../module03-jupyter-notebook/index.html#common-widget-types">Common widget types</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../module03-jupyter-notebook/index.html#notebook-organisation">Notebook Organisation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../module03-jupyter-notebook/index.html#best-practices">Best practices</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../module03-jupyter-notebook/index.html#collapsible-sections-myst">Collapsible sections (MyST)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../module03-jupyter-notebook/index.html#exporting-notebooks">Exporting Notebooks</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../module04-intro-pandas/index.html">Module 4: Introduction to Pandas</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../module04-intro-pandas/index.html#learning-objectives">Learning Objectives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module04-intro-pandas/index.html#importing-pandas">Importing Pandas</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module04-intro-pandas/index.html#pandas-core-data-structures">Pandas Core Data Structures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module04-intro-pandas/index.html#series">Series</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../module04-intro-pandas/index.html#creating-a-series">Creating a Series</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../module04-intro-pandas/index.html#accessing-series-data">Accessing Series data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../module04-intro-pandas/index.html#series-operations">Series operations</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../module04-intro-pandas/index.html#dataframe">DataFrame</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../module04-intro-pandas/index.html#creating-a-dataframe">Creating a DataFrame</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../module04-intro-pandas/index.html#from-other-sources">From other sources</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../module04-intro-pandas/index.html#the-index">The Index</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module04-intro-pandas/index.html#columns">Columns</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module04-intro-pandas/index.html#selecting-data">Selecting Data</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../module04-intro-pandas/index.html#using-operator">Using <code class="docutils literal notranslate"><span class="pre">[]</span></code> operator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../module04-intro-pandas/index.html#using-loc-label-based">Using <code class="docutils literal notranslate"><span class="pre">.loc[]</span></code> (label-based)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../module04-intro-pandas/index.html#using-iloc-position-based">Using <code class="docutils literal notranslate"><span class="pre">.iloc[]</span></code> (position-based)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../module04-intro-pandas/index.html#filtering-data">Filtering Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module04-intro-pandas/index.html#sorting-data">Sorting Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module04-intro-pandas/index.html#chaining-methods">chaining Methods</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module04-intro-pandas/index.html#summary">Summary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module04-intro-pandas/index.html#exercises">Exercises</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module04-intro-pandas/index.html#further-reading">Further Reading</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../module05-reading-data/index.html">Module 5: Reading Data</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../module05-reading-data/index.html#learning-objectives">Learning Objectives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module05-reading-data/index.html#introduction">Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module05-reading-data/index.html#reading-csv">Reading CSV</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../module05-reading-data/index.html#basic-usage">Basic usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../module05-reading-data/index.html#common-parameters">Common parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../module05-reading-data/index.html#handling-common-csv-issues">Handling common CSV issues</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../module05-reading-data/index.html#reading-excel">Reading Excel</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../module05-reading-data/index.html#handling-nested-json">Handling nested JSON</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../module05-reading-data/index.html#reading-sql">Reading SQL</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../module05-reading-data/index.html#connection-strings">Connection strings</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../module05-reading-data/index.html#reading-parquet">Reading Parquet</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../module06-data-inspection/index.html">Module 6: Data Inspection</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../module06-data-inspection/index.html#learning-objectives">Learning Objectives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module06-data-inspection/index.html#previewing-data">Previewing Data</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../module06-data-inspection/index.html#head-first-n-rows"><code class="docutils literal notranslate"><span class="pre">head()</span></code> — First N rows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../module06-data-inspection/index.html#tail-last-n-rows"><code class="docutils literal notranslate"><span class="pre">tail()</span></code> — Last N rows</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../module06-data-inspection/index.html#sample-random-rows"><code class="docutils literal notranslate"><span class="pre">sample()</span></code> — Random rows</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../module06-data-inspection/index.html#shape-and-structure">Shape and Structure</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../module06-data-inspection/index.html#shape-dimensions"><code class="docutils literal notranslate"><span class="pre">shape</span></code> — Dimensions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../module06-data-inspection/index.html#columns-and-index"><code class="docutils literal notranslate"><span class="pre">columns</span></code> and <code class="docutils literal notranslate"><span class="pre">index</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../module06-data-inspection/index.html#data-types">Data Types</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../module06-data-inspection/index.html#dtypes-column-data-types"><code class="docutils literal notranslate"><span class="pre">dtypes</span></code> — Column data types</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../module06-data-inspection/index.html#checking-and-converting-types">Checking and converting types</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../module06-data-inspection/index.html#summary-information">Summary Information</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../module06-data-inspection/index.html#info-concise-dataframe-summary"><code class="docutils literal notranslate"><span class="pre">info()</span></code> — Concise DataFrame summary</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../module06-data-inspection/index.html#describe-summary-statistics"><code class="docutils literal notranslate"><span class="pre">describe()</span></code> — Summary statistics</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../module06-data-inspection/index.html#memory-usage">Memory Usage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module06-data-inspection/index.html#detecting-missing-values">Detecting Missing Values</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../module06-data-inspection/index.html#comparing-isna-vs-isnull">Comparing <code class="docutils literal notranslate"><span class="pre">isna()</span></code> vs <code class="docutils literal notranslate"><span class="pre">isnull()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../module06-data-inspection/index.html#verifying-uniqueness">Verifying Uniqueness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module06-data-inspection/index.html#value-counts">Value Counts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module06-data-inspection/index.html#comprehensive-inspection-function">Comprehensive Inspection Function</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module06-data-inspection/index.html#summary">Summary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module06-data-inspection/index.html#exercises">Exercises</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module06-data-inspection/index.html#further-reading">Further Reading</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../module07-data-cleaning/index.html">Module 7: Data Cleaning</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../module07-data-cleaning/index.html#learning-objectives">Learning Objectives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module07-data-cleaning/index.html#handling-missing-values">Handling Missing Values</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../module07-data-cleaning/index.html#detecting-missing-values">Detecting missing values</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../module07-data-cleaning/index.html#removing-missing-values">Removing missing values</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../module07-data-cleaning/index.html#filling-missing-values">Filling missing values</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../module07-data-cleaning/index.html#interpolation">Interpolation</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../module07-data-cleaning/index.html#handling-duplicates">Handling Duplicates</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module07-data-cleaning/index.html#string-cleaning">String Cleaning</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../module07-data-cleaning/index.html#commonly-needed-string-operations">Commonly needed string operations</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../module07-data-cleaning/index.html#renaming-columns">Renaming Columns</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module07-data-cleaning/index.html#replacing-values">Replacing Values</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module07-data-cleaning/index.html#converting-data-types">Converting Data Types</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module07-data-cleaning/index.html#outlier-removal">Outlier Removal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module07-data-cleaning/index.html#complete-cleaning-pipeline">Complete Cleaning Pipeline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module07-data-cleaning/index.html#summary">Summary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module07-data-cleaning/index.html#exercises">Exercises</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module07-data-cleaning/index.html#further-reading">Further Reading</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../module08-data-manipulation/index.html">Module 8: Data Manipulation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../module08-data-manipulation/index.html#learning-objectives">Learning Objectives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module08-data-manipulation/index.html#loc-label-based-selection"><code class="docutils literal notranslate"><span class="pre">.loc[]</span></code> — Label-Based Selection</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../module08-data-manipulation/index.html#row-selection">Row selection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../module08-data-manipulation/index.html#row-and-column-selection">Row and column selection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../module08-data-manipulation/index.html#boolean-conditions-with-loc">Boolean conditions with <code class="docutils literal notranslate"><span class="pre">.loc[]</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../module08-data-manipulation/index.html#iloc-position-based-selection"><code class="docutils literal notranslate"><span class="pre">.iloc[]</span></code> — Position-Based Selection</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../module08-data-manipulation/index.html#loc-vs-iloc-comparison"><code class="docutils literal notranslate"><span class="pre">.loc[]</span></code> vs <code class="docutils literal notranslate"><span class="pre">.iloc[]</span></code> comparison</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../module08-data-manipulation/index.html#query-string-based-filtering"><code class="docutils literal notranslate"><span class="pre">.query()</span></code> — String-Based Filtering</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../module08-data-manipulation/index.html#when-to-use-query-vs-boolean-indexing">When to use <code class="docutils literal notranslate"><span class="pre">.query()</span></code> vs boolean indexing</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../module08-data-manipulation/index.html#boolean-indexing">Boolean Indexing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module08-data-manipulation/index.html#apply-apply-function-to-axis"><code class="docutils literal notranslate"><span class="pre">.apply()</span></code> — Apply Function to Axis</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../module08-data-manipulation/index.html#apply-to-columns">Apply to columns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../module08-data-manipulation/index.html#apply-to-rows-axis-1">Apply to rows (axis=1)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../module08-data-manipulation/index.html#using-result-type">Using <code class="docutils literal notranslate"><span class="pre">result_type</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../module08-data-manipulation/index.html#map-transform-series-values"><code class="docutils literal notranslate"><span class="pre">.map()</span></code> — Transform Series Values</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../module08-data-manipulation/index.html#with-a-dictionary">With a dictionary</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../module08-data-manipulation/index.html#with-a-function">With a function</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../module08-data-manipulation/index.html#map-vs-apply"><code class="docutils literal notranslate"><span class="pre">.map()</span></code> vs <code class="docutils literal notranslate"><span class="pre">.apply()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../module08-data-manipulation/index.html#replace-value-replacement"><code class="docutils literal notranslate"><span class="pre">.replace()</span></code> — Value Replacement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module08-data-manipulation/index.html#lambda-functions">Lambda Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module08-data-manipulation/index.html#advanced-apply-examples">Advanced <code class="docutils literal notranslate"><span class="pre">.apply()</span></code> Examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module08-data-manipulation/index.html#performance-comparison">Performance Comparison</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module08-data-manipulation/index.html#summary">Summary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module08-data-manipulation/index.html#exercises">Exercises</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module08-data-manipulation/index.html#further-reading">Further Reading</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../module09-aggregation/index.html">Module 9: Aggregation and Grouping</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../module09-aggregation/index.html#learning-objectives">Learning Objectives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module09-aggregation/index.html#groupby-basics">GroupBy Basics</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../module09-aggregation/index.html#grouping-by-a-single-column">Grouping by a single column</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../module09-aggregation/index.html#grouping-by-multiple-columns">Grouping by multiple columns</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../module09-aggregation/index.html#aggregate-functions">Aggregate Functions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../module09-aggregation/index.html#single-aggregate">Single aggregate</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../module09-aggregation/index.html#multiple-aggregates">Multiple aggregates</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../module09-aggregation/index.html#different-aggregates-per-column">Different aggregates per column</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../module09-aggregation/index.html#named-aggregation-pandas-0-25">Named aggregation (Pandas 0.25+)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../module09-aggregation/index.html#transform-and-filter">Transform and Filter</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../module09-aggregation/index.html#transform-broadcast-group-statistics">Transform — broadcast group statistics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../module09-aggregation/index.html#filter-keep-groups-based-on-condition">Filter — keep groups based on condition</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../module09-aggregation/index.html#pivot-tables">Pivot Tables</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../module09-aggregation/index.html#multi-level-pivot">Multi-level pivot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../module09-aggregation/index.html#pivot-with-multiple-values">Pivot with multiple values</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../module09-aggregation/index.html#crosstab">Crosstab</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../module09-aggregation/index.html#normalised-crosstab">Normalised crosstab</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../module09-aggregation/index.html#advanced-groupby">Advanced GroupBy</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../module09-aggregation/index.html#custom-aggregation-functions">Custom aggregation functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../module09-aggregation/index.html#grouping-with-categoricals">Grouping with categoricals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../module09-aggregation/index.html#groupby-with-apply">GroupBy with <code class="docutils literal notranslate"><span class="pre">.apply()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../module09-aggregation/index.html#practical-example-sales-dashboard">Practical Example: Sales Dashboard</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module09-aggregation/index.html#performance-tips">Performance Tips</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module09-aggregation/index.html#summary">Summary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module09-aggregation/index.html#exercises">Exercises</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module09-aggregation/index.html#further-reading">Further Reading</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../module10-merge-join/index.html">Module 10: Merging and Joining Data</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../module10-merge-join/index.html#learning-objectives">Learning Objectives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module10-merge-join/index.html#the-pd-merge-function">The <code class="docutils literal notranslate"><span class="pre">pd.merge()</span></code> Function</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module10-merge-join/index.html#types-of-joins">Types of Joins</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../module10-merge-join/index.html#inner-join">Inner join</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../module10-merge-join/index.html#left-join">Left join</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../module10-merge-join/index.html#right-join">Right join</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../module10-merge-join/index.html#outer-join-full-outer">Outer join (full outer)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../module10-merge-join/index.html#join-types-visualised">Join Types Visualised</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module10-merge-join/index.html#merging-on-different-column-names">Merging on Different Column Names</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module10-merge-join/index.html#merging-on-multiple-columns">Merging on Multiple Columns</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module10-merge-join/index.html#handling-overlapping-column-names">Handling Overlapping Column Names</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module10-merge-join/index.html#index-based-merge-with-join">Index-Based Merge with <code class="docutils literal notranslate"><span class="pre">.join()</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../module10-merge-join/index.html#joining-on-index-with-a-column-from-another">Joining on index with a column from another</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../module10-merge-join/index.html#pd-concat-concatenating-along-an-axis"><code class="docutils literal notranslate"><span class="pre">pd.concat()</span></code> — Concatenating Along an Axis</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../module10-merge-join/index.html#row-wise-concatenation-stacking">Row-wise concatenation (stacking)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../module10-merge-join/index.html#column-wise-concatenation">Column-wise concatenation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../module10-merge-join/index.html#handling-index-labels">Handling index labels</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../module10-merge-join/index.html#appending-data">Appending Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module10-merge-join/index.html#one-to-many-and-many-to-many-relationships">One-to-Many and Many-to-Many Relationships</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../module10-merge-join/index.html#one-to-many-merge">One-to-many merge</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../module10-merge-join/index.html#many-to-many-merge">Many-to-many merge</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../module10-merge-join/index.html#validating-merge-relationships">Validating Merge Relationships</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module10-merge-join/index.html#practical-example-sales-data-warehouse">Practical Example: Sales Data Warehouse</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module10-merge-join/index.html#summary">Summary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module10-merge-join/index.html#exercises">Exercises</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module10-merge-join/index.html#further-reading">Further Reading</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Module 11: Time Series Analysis</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#learning-objectives">Learning Objectives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#datetime-basics">DateTime Basics</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#creating-timestamps">Creating Timestamps</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#parsing-dates-in-dataframes">Parsing dates in DataFrames</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#creating-date-ranges">Creating Date Ranges</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#common-frequency-aliases">Common frequency aliases</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#time-based-indexing">Time-Based Indexing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#resampling">Resampling</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#downsampling-higher-lower-frequency">Downsampling (higher → lower frequency)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#upsampling-lower-higher-frequency">Upsampling (lower → higher frequency)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#custom-resampling-functions">Custom resampling functions</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#rolling-statistics-and-moving-averages">Rolling Statistics and Moving Averages</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#simple-moving-average">Simple moving average</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#rolling-with-min-periods">Rolling with min_periods</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#other-rolling-statistics">Other rolling statistics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#expanding-windows">Expanding windows</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#exponentially-weighted-moving-average-ewma">Exponentially Weighted Moving Average (EWMA)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#time-zones">Time Zones</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#shift-and-lag">Shift and Lag</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#seasonal-analysis">Seasonal Analysis</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#extracting-date-components">Extracting date components</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#seasonal-decomposition">Seasonal decomposition</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#group-by-seasonal-period">Group by seasonal period</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#practical-example-climate-data-analysis">Practical Example: Climate Data Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#performance-considerations">Performance Considerations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#summary">Summary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#exercises">Exercises</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#further-reading">Further Reading</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../module12-visualization/index.html">Module 12: Data Visualization with Pandas</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../module12-visualization/index.html#learning-objectives">Learning Objectives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module12-visualization/index.html#matplotlib-setup">Matplotlib Setup</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module12-visualization/index.html#line-charts">Line Charts</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../module12-visualization/index.html#multiple-lines">Multiple lines</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../module12-visualization/index.html#customising-line-styles">Customising line styles</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../module12-visualization/index.html#scatter-plots">Scatter Plots</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../module12-visualization/index.html#colour-coded-scatter">Colour-coded scatter</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../module12-visualization/index.html#histograms">Histograms</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../module12-visualization/index.html#multiple-histograms">Multiple histograms</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../module12-visualization/index.html#density-plot-kde">Density plot (KDE)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../module12-visualization/index.html#bar-charts">Bar Charts</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../module12-visualization/index.html#horizontal-bar-chart">Horizontal bar chart</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../module12-visualization/index.html#grouped-bar-chart">Grouped bar chart</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../module12-visualization/index.html#stacked-bar-chart">Stacked bar chart</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../module12-visualization/index.html#box-plots">Box Plots</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../module12-visualization/index.html#using-pandas-plot-box">Using Pandas <code class="docutils literal notranslate"><span class="pre">.plot.box()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../module12-visualization/index.html#pie-charts">Pie Charts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module12-visualization/index.html#area-charts">Area Charts</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../module12-visualization/index.html#stacked-area-for-composition">Stacked area for composition</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../module12-visualization/index.html#subplots">Subplots</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../module12-visualization/index.html#automatic-subplots-per-column">Automatic subplots per column</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../module12-visualization/index.html#manual-subplots-with-matplotlib">Manual subplots with Matplotlib</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../module12-visualization/index.html#saving-figures">Saving Figures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module12-visualization/index.html#complete-example-exploratory-dashboard">Complete Example: Exploratory Dashboard</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module12-visualization/index.html#summary">Summary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module12-visualization/index.html#exercises">Exercises</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module12-visualization/index.html#further-reading">Further Reading</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../module13-advanced-pandas/index.html">Module 13: Advanced Pandas</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../module13-advanced-pandas/index.html#learning-objectives">Learning Objectives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module13-advanced-pandas/index.html#multiindex-hierarchical-indexing">MultiIndex (Hierarchical Indexing)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../module13-advanced-pandas/index.html#creating-a-multiindex">Creating a MultiIndex</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../module13-advanced-pandas/index.html#creating-from-a-tuple-index">Creating from a tuple index</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../module13-advanced-pandas/index.html#creating-with-set-index">Creating with <code class="docutils literal notranslate"><span class="pre">set_index()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../module13-advanced-pandas/index.html#indexing-with-multiindex">Indexing with MultiIndex</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../module13-advanced-pandas/index.html#sorting-with-multiindex">Sorting with MultiIndex</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../module13-advanced-pandas/index.html#unstack-and-stack">Unstack and stack</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../module13-advanced-pandas/index.html#multi-level-columns">Multi-level columns</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../module13-advanced-pandas/index.html#window-functions">Window Functions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../module13-advanced-pandas/index.html#custom-rolling-window-functions">Custom rolling window functions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../module13-advanced-pandas/index.html#weighted-moving-average">Weighted moving average</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../module13-advanced-pandas/index.html#expanding-window-operations">Expanding window operations</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../module13-advanced-pandas/index.html#categorical-data">Categorical Data</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../module13-advanced-pandas/index.html#creating-categorical-data">Creating categorical data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../module13-advanced-pandas/index.html#working-with-categories">Working with categories</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../module13-advanced-pandas/index.html#memory-comparison">Memory comparison</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../module13-advanced-pandas/index.html#performance-optimization">Performance Optimization</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../module13-advanced-pandas/index.html#vectorisation">Vectorisation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../module13-advanced-pandas/index.html#using-values-or-to-numpy">Using <code class="docutils literal notranslate"><span class="pre">.values</span></code> or <code class="docutils literal notranslate"><span class="pre">.to_numpy()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../module13-advanced-pandas/index.html#using-numba-for-compiled-operations">Using numba for compiled operations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../module13-advanced-pandas/index.html#using-itertuples-instead-of-iterrows">Using <code class="docutils literal notranslate"><span class="pre">itertuples()</span></code> instead of <code class="docutils literal notranslate"><span class="pre">iterrows()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../module13-advanced-pandas/index.html#memory-optimization">Memory Optimization</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../module13-advanced-pandas/index.html#efficient-dtypes">Efficient dtypes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../module13-advanced-pandas/index.html#reading-data-in-chunks">Reading data in chunks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../module13-advanced-pandas/index.html#using-pd-read-csv-optimisations">Using <code class="docutils literal notranslate"><span class="pre">pd.read_csv()</span></code> optimisations</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../module13-advanced-pandas/index.html#practical-example-optimising-a-data-pipeline">Practical Example: Optimising a Data Pipeline</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module13-advanced-pandas/index.html#summary">Summary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module13-advanced-pandas/index.html#exercises">Exercises</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module13-advanced-pandas/index.html#further-reading">Further Reading</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../module14-real-world-projects/index.html">Module 14: Real-World Projects</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../module14-real-world-projects/index.html#learning-objectives">Learning Objectives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module14-real-world-projects/index.html#project-1-sales-dashboard">Project 1: Sales Dashboard</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../module14-real-world-projects/index.html#deliverables">Deliverables</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../module14-real-world-projects/index.html#project-2-covid-19-analysis">Project 2: COVID-19 Analysis</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../module14-real-world-projects/index.html#id1">Deliverables</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../module14-real-world-projects/index.html#project-3-climate-data-analysis">Project 3: Climate Data Analysis</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../module14-real-world-projects/index.html#id2">Deliverables</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../module14-real-world-projects/index.html#project-4-agriculture-data-analysis">Project 4: Agriculture Data Analysis</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../module14-real-world-projects/index.html#id3">Deliverables</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../module14-real-world-projects/index.html#project-5-remote-sensing-vegetation-analysis">Project 5: Remote Sensing Vegetation Analysis</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../module14-real-world-projects/index.html#id4">Deliverables</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../module14-real-world-projects/index.html#project-6-water-resources-analysis">Project 6: Water Resources Analysis</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../module14-real-world-projects/index.html#id5">Deliverables</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../module14-real-world-projects/index.html#project-7-land-cover-change-detection">Project 7: Land Cover Change Detection</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../module14-real-world-projects/index.html#id6">Deliverables</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../module14-real-world-projects/index.html#project-8-population-analysis">Project 8: Population Analysis</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../module14-real-world-projects/index.html#id7">Deliverables</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../module14-real-world-projects/index.html#how-to-approach-each-project">How to Approach Each Project</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module14-real-world-projects/index.html#summary">Summary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module14-real-world-projects/index.html#further-reading">Further Reading</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../module15-exercises/index.html">Module 15: Exercises and Practice</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../module15-exercises/index.html#learning-objectives">Learning Objectives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module15-exercises/index.html#exercise-types">Exercise Types</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module15-exercises/index.html#practice-questions">Practice Questions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../module15-exercises/index.html#module-12-introduction-and-python-refresher">Module 1–2: Introduction and Python Refresher</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../module15-exercises/index.html#module-34-jupyter-and-pandas-basics">Module 3–4: Jupyter and Pandas Basics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../module15-exercises/index.html#module-56-reading-data-and-inspection">Module 5–6: Reading Data and Inspection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../module15-exercises/index.html#module-78-data-cleaning-and-manipulation">Module 7–8: Data Cleaning and Manipulation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../module15-exercises/index.html#module-910-aggregation-and-merging">Module 9–10: Aggregation and Merging</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../module15-exercises/index.html#module-1112-time-series-and-visualization">Module 11–12: Time Series and Visualization</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../module15-exercises/index.html#coding-exercises">Coding Exercises</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../module15-exercises/index.html#exercise-1-dataframe-basics">Exercise 1: DataFrame Basics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../module15-exercises/index.html#exercise-2-groupby-operations">Exercise 2: GroupBy Operations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../module15-exercises/index.html#exercise-3-data-cleaning">Exercise 3: Data Cleaning</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../module15-exercises/index.html#exercise-4-merge-and-join">Exercise 4: Merge and Join</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../module15-exercises/index.html#exercise-5-time-series">Exercise 5: Time Series</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../module15-exercises/index.html#exercise-6-visualization">Exercise 6: Visualization</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../module15-exercises/index.html#challenge-problems">Challenge Problems</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../module15-exercises/index.html#challenge-1-sales-analysis-pipeline">Challenge 1: Sales Analysis Pipeline</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../module15-exercises/index.html#challenge-2-multi-dataset-merger">Challenge 2: Multi-Dataset Merger</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../module15-exercises/index.html#challenge-3-weather-anomaly-detection">Challenge 3: Weather Anomaly Detection</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../module15-exercises/index.html#quizzes">Quizzes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../module15-exercises/index.html#quiz-1-fundamentals">Quiz 1: Fundamentals</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../module15-exercises/index.html#quiz-2-data-manipulation">Quiz 2: Data Manipulation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../module15-exercises/index.html#quiz-3-advanced-topics">Quiz 3: Advanced Topics</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../module15-exercises/index.html#assignments">Assignments</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../module15-exercises/index.html#assignment-1-customer-churn-analysis">Assignment 1: Customer Churn Analysis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../module15-exercises/index.html#assignment-2-financial-portfolio-analysis">Assignment 2: Financial Portfolio Analysis</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../module15-exercises/index.html#solutions">Solutions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../module15-exercises/index.html#accessing-solutions">Accessing Solutions</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../module15-exercises/index.html#summary">Summary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module15-exercises/index.html#further-reading">Further Reading</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../module16-capstone/index.html">Module 16: Capstone Project</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../module16-capstone/index.html#learning-objectives">Learning Objectives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module16-capstone/index.html#project-overview">Project Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module16-capstone/index.html#phase-1-project-selection">Phase 1: Project Selection</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../module16-capstone/index.html#recommended-project-themes">Recommended Project Themes</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../module16-capstone/index.html#phase-2-data-collection">Phase 2: Data Collection</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../module16-capstone/index.html#public-data-sources">Public Data Sources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../module16-capstone/index.html#data-requirements">Data Requirements</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../module16-capstone/index.html#phase-3-data-cleaning">Phase 3: Data Cleaning</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module16-capstone/index.html#phase-4-exploratory-data-analysis-eda">Phase 4: Exploratory Data Analysis (EDA)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module16-capstone/index.html#phase-5-data-transformation-and-analysis">Phase 5: Data Transformation and Analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module16-capstone/index.html#phase-6-visualisation">Phase 6: Visualisation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module16-capstone/index.html#phase-7-statistical-summaries">Phase 7: Statistical Summaries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module16-capstone/index.html#phase-8-documentation">Phase 8: Documentation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../module16-capstone/index.html#jupyter-notebook-structure">Jupyter Notebook Structure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../module16-capstone/index.html#readme-md">README.md</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../module16-capstone/index.html#phase-9-github-publication">Phase 9: GitHub Publication</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../module16-capstone/index.html#step-1-create-a-repository">Step 1: Create a Repository</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../module16-capstone/index.html#step-2-repository-structure">Step 2: Repository Structure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../module16-capstone/index.html#step-3-best-practices">Step 3: Best Practices</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../module16-capstone/index.html#rubric">Rubric</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module16-capstone/index.html#final-checklist">Final Checklist</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module16-capstone/index.html#summary">Summary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../module16-capstone/index.html#further-reading">Further Reading</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Exercises</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../exercises/index.html">Exercises</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../exercises/index.html#exercise-types">Exercise Types</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../exercises/index.html#exercise-index">Exercise Index</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../exercises/index.html#tips-for-success">Tips for Success</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Projects</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../projects/index.html">Real-World Projects</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../projects/index.html#project-list">Project List</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../projects/project01-sales.html">Project 1: Sales Dashboard</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../projects/project01-sales.html#problem-statement">Problem Statement</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../projects/project01-sales.html#learning-objectives">Learning Objectives</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../projects/project01-sales.html#dataset">Dataset</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../projects/project01-sales.html#deliverables">Deliverables</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../projects/project01-sales.html#solution-approach">Solution Approach</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../projects/project02-covid19.html">Project 2: COVID-19 Analysis</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../projects/project02-covid19.html#problem-statement">Problem Statement</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../projects/project02-covid19.html#learning-objectives">Learning Objectives</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../projects/project02-covid19.html#dataset">Dataset</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../projects/project02-covid19.html#deliverables">Deliverables</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../projects/project03-climate.html">Project 3: Climate Data Analysis</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../projects/project03-climate.html#problem-statement">Problem Statement</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../projects/project03-climate.html#learning-objectives">Learning Objectives</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../projects/project03-climate.html#dataset">Dataset</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../projects/project03-climate.html#deliverables">Deliverables</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../projects/project04-agriculture.html">Project 4: Agricultural Analysis</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../projects/project04-agriculture.html#problem-statement">Problem Statement</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../projects/project04-agriculture.html#learning-objectives">Learning Objectives</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../projects/project04-agriculture.html#dataset">Dataset</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../projects/project04-agriculture.html#deliverables">Deliverables</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../projects/project05-remote-sensing.html">Project 5: Remote Sensing Vegetation Analysis</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../projects/project05-remote-sensing.html#problem-statement">Problem Statement</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../projects/project05-remote-sensing.html#learning-objectives">Learning Objectives</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../projects/project05-remote-sensing.html#dataset">Dataset</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../projects/project05-remote-sensing.html#deliverables">Deliverables</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../projects/project06-water-resources.html">Project 6: Water Resource Monitoring</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../projects/project06-water-resources.html#problem-statement">Problem Statement</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../projects/project06-water-resources.html#learning-objectives">Learning Objectives</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../projects/project06-water-resources.html#dataset">Dataset</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../projects/project06-water-resources.html#deliverables">Deliverables</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../projects/project07-land-cover.html">Project 7: Land Cover Change Analysis</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../projects/project07-land-cover.html#problem-statement">Problem Statement</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../projects/project07-land-cover.html#learning-objectives">Learning Objectives</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../projects/project07-land-cover.html#dataset">Dataset</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../projects/project07-land-cover.html#deliverables">Deliverables</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../projects/project08-population.html">Project 8: Population Analysis</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../projects/project08-population.html#problem-statement">Problem Statement</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../projects/project08-population.html#learning-objectives">Learning Objectives</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../projects/project08-population.html#dataset">Dataset</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../projects/project08-population.html#deliverables">Deliverables</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../projects/index.html#project-overview">Project Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../projects/index.html#project-structure">Project Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../projects/index.html#how-to-use">How to Use</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../faq.html">Frequently Asked Questions</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../faq.html#general">General</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../faq.html#technical">Technical</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../faq.html#pandas">Pandas</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../faq.html#course-content">Course Content</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../glossary.html">Glossary</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Pandas Training Course</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Module 11: Time Series Analysis</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/modules/module11-time-series/index.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="module-11-time-series-analysis">
+<h1>Module 11: Time Series Analysis<a class="headerlink" href="#module-11-time-series-analysis" title="Link to this heading"></a></h1>
+<section id="learning-objectives">
+<h2>Learning Objectives<a class="headerlink" href="#learning-objectives" title="Link to this heading"></a></h2>
+<p>By the end of this module, you will be able to:</p>
+<ul class="simple">
+<li><p>Parse dates and create <code class="docutils literal notranslate"><span class="pre">DatetimeIndex</span></code> objects</p></li>
+<li><p>Perform time-based indexing, slicing, and filtering</p></li>
+<li><p>Resample time series data at different frequencies</p></li>
+<li><p>Compute rolling statistics and moving averages</p></li>
+<li><p>Handle time zones and date offsets</p></li>
+<li><p>Extract seasonal patterns and trends</p></li>
+</ul>
+<hr class="docutils" />
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Time series analysis is one of the most common use cases for Pandas. From financial markets to IoT sensors to climate data, understanding temporal patterns is essential for data-driven decision making.</p>
+</div>
+</section>
+<section id="datetime-basics">
+<h2>DateTime Basics<a class="headerlink" href="#datetime-basics" title="Link to this heading"></a></h2>
+<section id="creating-timestamps">
+<h3>Creating Timestamps<a class="headerlink" href="#creating-timestamps" title="Link to this heading"></a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">pandas</span> <span class="k">as</span> <span class="nn">pd</span>
+<span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
+
+<span class="c1"># From a string</span>
+<span class="n">ts</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">(</span><span class="s2">&quot;2024-07-01&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">ts</span><span class="p">)</span>
+
+<span class="c1"># With time</span>
+<span class="n">ts</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">(</span><span class="s2">&quot;2024-07-01 14:30:00&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">ts</span><span class="p">)</span>
+
+<span class="c1"># Current timestamp</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="o">.</span><span class="n">now</span><span class="p">())</span>
+
+<span class="c1"># From components</span>
+<span class="n">ts</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">(</span><span class="n">year</span><span class="o">=</span><span class="mi">2024</span><span class="p">,</span> <span class="n">month</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">day</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">hour</span><span class="o">=</span><span class="mi">14</span><span class="p">,</span> <span class="n">minute</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">ts</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="parsing-dates-in-dataframes">
+<h3>Parsing dates in DataFrames<a class="headerlink" href="#parsing-dates-in-dataframes" title="Link to this heading"></a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+    <span class="s2">&quot;Date&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;2024-01-15&quot;</span><span class="p">,</span> <span class="s2">&quot;2024-02-20&quot;</span><span class="p">,</span> <span class="s2">&quot;2024-03-10&quot;</span><span class="p">,</span> <span class="s2">&quot;2024-04-05&quot;</span><span class="p">],</span>
+    <span class="s2">&quot;Value&quot;</span><span class="p">:</span> <span class="p">[</span><span class="mi">100</span><span class="p">,</span> <span class="mi">150</span><span class="p">,</span> <span class="mi">130</span><span class="p">,</span> <span class="mi">170</span><span class="p">],</span>
+<span class="p">})</span>
+
+<span class="c1"># Convert column to datetime</span>
+<span class="n">df</span><span class="p">[</span><span class="s2">&quot;Date&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">&quot;Date&quot;</span><span class="p">])</span>
+
+<span class="c1"># Set as index</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">&quot;Date&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Always parse dates when loading data using <code class="docutils literal notranslate"><span class="pre">parse_dates=True</span></code> in <code class="docutils literal notranslate"><span class="pre">pd.read_csv()</span></code> — it saves a conversion step and enables time-based indexing immediately.</p>
+</div>
+</section>
+</section>
+<section id="creating-date-ranges">
+<h2>Creating Date Ranges<a class="headerlink" href="#creating-date-ranges" title="Link to this heading"></a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Daily range</span>
+<span class="n">dates</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">date_range</span><span class="p">(</span><span class="n">start</span><span class="o">=</span><span class="s2">&quot;2024-01-01&quot;</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">&quot;2024-01-10&quot;</span><span class="p">,</span> <span class="n">freq</span><span class="o">=</span><span class="s2">&quot;D&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">dates</span><span class="p">)</span>
+
+<span class="c1"># Business days</span>
+<span class="n">b_dates</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">date_range</span><span class="p">(</span><span class="n">start</span><span class="o">=</span><span class="s2">&quot;2024-01-01&quot;</span><span class="p">,</span> <span class="n">periods</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">freq</span><span class="o">=</span><span class="s2">&quot;B&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">b_dates</span><span class="p">)</span>
+
+<span class="c1"># Hourly</span>
+<span class="n">h_dates</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">date_range</span><span class="p">(</span><span class="n">start</span><span class="o">=</span><span class="s2">&quot;2024-01-01&quot;</span><span class="p">,</span> <span class="n">periods</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">freq</span><span class="o">=</span><span class="s2">&quot;h&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">h_dates</span><span class="p">)</span>
+
+<span class="c1"># Monthly</span>
+<span class="n">m_dates</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">date_range</span><span class="p">(</span><span class="n">start</span><span class="o">=</span><span class="s2">&quot;2024-01-01&quot;</span><span class="p">,</span> <span class="n">periods</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">freq</span><span class="o">=</span><span class="s2">&quot;M&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">m_dates</span><span class="p">)</span>
+
+<span class="c1"># Custom frequency</span>
+<span class="n">custom</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">date_range</span><span class="p">(</span><span class="n">start</span><span class="o">=</span><span class="s2">&quot;2024-01-01&quot;</span><span class="p">,</span> <span class="n">periods</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">freq</span><span class="o">=</span><span class="s2">&quot;2D12h&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">custom</span><span class="p">)</span>
+</pre></div>
+</div>
+<section id="common-frequency-aliases">
+<h3>Common frequency aliases<a class="headerlink" href="#common-frequency-aliases" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Alias</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">D</span></code></p></td>
+<td><p>Calendar day</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">B</span></code></p></td>
+<td><p>Business day</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">W</span></code></p></td>
+<td><p>Weekly</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">M</span></code></p></td>
+<td><p>Month end</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MS</span></code></p></td>
+<td><p>Month start</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Q</span></code></p></td>
+<td><p>Quarter end</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">A</span></code></p></td>
+<td><p>Year end</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">h</span></code></p></td>
+<td><p>Hourly</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">min</span></code> / <code class="docutils literal notranslate"><span class="pre">T</span></code></p></td>
+<td><p>Minutely</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">s</span></code></p></td>
+<td><p>Secondly</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="time-based-indexing">
+<h2>Time-Based Indexing<a class="headerlink" href="#time-based-indexing" title="Link to this heading"></a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Generate sample time series</span>
+<span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
+<span class="n">idx</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">date_range</span><span class="p">(</span><span class="s2">&quot;2024-01-01&quot;</span><span class="p">,</span> <span class="n">periods</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">freq</span><span class="o">=</span><span class="s2">&quot;D&quot;</span><span class="p">)</span>
+<span class="n">ts_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+    <span class="s2">&quot;Sales&quot;</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">500</span><span class="p">,</span> <span class="mi">100</span><span class="p">),</span>
+    <span class="s2">&quot;Temperature&quot;</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="mi">15</span><span class="p">,</span> <span class="mi">35</span><span class="p">,</span> <span class="mi">100</span><span class="p">),</span> <span class="mi">1</span><span class="p">),</span>
+<span class="p">},</span> <span class="n">index</span><span class="o">=</span><span class="n">idx</span><span class="p">)</span>
+
+<span class="c1"># Select by year</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">ts_df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">&quot;2024&quot;</span><span class="p">])</span>
+
+<span class="c1"># Select by month</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">ts_df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">&quot;2024-03&quot;</span><span class="p">])</span>
+
+<span class="c1"># Select by date range</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">ts_df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">&quot;2024-01-15&quot;</span><span class="p">:</span><span class="s2">&quot;2024-02-15&quot;</span><span class="p">])</span>
+
+<span class="c1"># Partial string matching</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">ts_df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">&quot;2024-01&quot;</span><span class="p">])</span>  <span class="c1"># All of January</span>
+
+<span class="c1"># Truncate</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">ts_df</span><span class="o">.</span><span class="n">truncate</span><span class="p">(</span><span class="n">before</span><span class="o">=</span><span class="s2">&quot;2024-03-01&quot;</span><span class="p">,</span> <span class="n">after</span><span class="o">=</span><span class="s2">&quot;2024-03-15&quot;</span><span class="p">))</span>
+</pre></div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Time-based slicing with <code class="docutils literal notranslate"><span class="pre">.loc[]</span></code> is inclusive of both start and end — unlike integer-based slicing, which is exclusive of the end.</p>
+</div>
+</section>
+<section id="resampling">
+<h2>Resampling<a class="headerlink" href="#resampling" title="Link to this heading"></a></h2>
+<p>Resampling changes the frequency of time series data.</p>
+<section id="downsampling-higher-lower-frequency">
+<h3>Downsampling (higher → lower frequency)<a class="headerlink" href="#downsampling-higher-lower-frequency" title="Link to this heading"></a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Convert daily to monthly mean</span>
+<span class="n">monthly_mean</span> <span class="o">=</span> <span class="n">ts_df</span><span class="p">[</span><span class="s2">&quot;Sales&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">resample</span><span class="p">(</span><span class="s2">&quot;M&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">monthly_mean</span><span class="p">)</span>
+
+<span class="c1"># Multiple aggregations</span>
+<span class="n">monthly_stats</span> <span class="o">=</span> <span class="n">ts_df</span><span class="p">[</span><span class="s2">&quot;Sales&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">resample</span><span class="p">(</span><span class="s2">&quot;M&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">agg</span><span class="p">([</span><span class="s2">&quot;sum&quot;</span><span class="p">,</span> <span class="s2">&quot;mean&quot;</span><span class="p">,</span> <span class="s2">&quot;std&quot;</span><span class="p">,</span> <span class="s2">&quot;min&quot;</span><span class="p">,</span> <span class="s2">&quot;max&quot;</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">monthly_stats</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+</pre></div>
+</div>
+</section>
+<section id="upsampling-lower-higher-frequency">
+<h3>Upsampling (lower → higher frequency)<a class="headerlink" href="#upsampling-lower-higher-frequency" title="Link to this heading"></a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Create weekly data</span>
+<span class="n">weekly</span> <span class="o">=</span> <span class="n">ts_df</span><span class="o">.</span><span class="n">resample</span><span class="p">(</span><span class="s2">&quot;W&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+
+<span class="c1"># Upsample back to daily via interpolation</span>
+<span class="n">daily_from_weekly</span> <span class="o">=</span> <span class="n">weekly</span><span class="o">.</span><span class="n">resample</span><span class="p">(</span><span class="s2">&quot;D&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">interpolate</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">&quot;linear&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">daily_from_weekly</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+</pre></div>
+</div>
+</section>
+<section id="custom-resampling-functions">
+<h3>Custom resampling functions<a class="headerlink" href="#custom-resampling-functions" title="Link to this heading"></a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">first_last</span><span class="p">(</span><span class="n">series</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">({</span>
+        <span class="s2">&quot;first&quot;</span><span class="p">:</span> <span class="n">series</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+        <span class="s2">&quot;last&quot;</span><span class="p">:</span> <span class="n">series</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span>
+        <span class="s2">&quot;change&quot;</span><span class="p">:</span> <span class="n">series</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">series</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+    <span class="p">})</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">ts_df</span><span class="p">[</span><span class="s2">&quot;Sales&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">resample</span><span class="p">(</span><span class="s2">&quot;M&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">first_last</span><span class="p">)</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+</pre></div>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">.resample()</span></code> method is essentially a time-based <code class="docutils literal notranslate"><span class="pre">.groupby()</span></code>. Use it with the same aggregation functions you would use for grouping.</p>
+</div>
+</section>
+</section>
+<section id="rolling-statistics-and-moving-averages">
+<h2>Rolling Statistics and Moving Averages<a class="headerlink" href="#rolling-statistics-and-moving-averages" title="Link to this heading"></a></h2>
+<section id="simple-moving-average">
+<h3>Simple moving average<a class="headerlink" href="#simple-moving-average" title="Link to this heading"></a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># 7-day rolling mean</span>
+<span class="n">ts_df</span><span class="p">[</span><span class="s2">&quot;Sales_SMA_7&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">ts_df</span><span class="p">[</span><span class="s2">&quot;Sales&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">rolling</span><span class="p">(</span><span class="n">window</span><span class="o">=</span><span class="mi">7</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+
+<span class="c1"># 30-day rolling mean</span>
+<span class="n">ts_df</span><span class="p">[</span><span class="s2">&quot;Sales_SMA_30&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">ts_df</span><span class="p">[</span><span class="s2">&quot;Sales&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">rolling</span><span class="p">(</span><span class="n">window</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+</pre></div>
+</div>
+</section>
+<section id="rolling-with-min-periods">
+<h3>Rolling with min_periods<a class="headerlink" href="#rolling-with-min-periods" title="Link to this heading"></a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Require at least 5 observations</span>
+<span class="n">ts_df</span><span class="p">[</span><span class="s2">&quot;Sales_Rolling_7&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">ts_df</span><span class="p">[</span><span class="s2">&quot;Sales&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">rolling</span><span class="p">(</span><span class="n">window</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">min_periods</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+</pre></div>
+</div>
+</section>
+<section id="other-rolling-statistics">
+<h3>Other rolling statistics<a class="headerlink" href="#other-rolling-statistics" title="Link to this heading"></a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Rolling standard deviation (volatility)</span>
+<span class="n">ts_df</span><span class="p">[</span><span class="s2">&quot;Sales_Volatility&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">ts_df</span><span class="p">[</span><span class="s2">&quot;Sales&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">rolling</span><span class="p">(</span><span class="n">window</span><span class="o">=</span><span class="mi">7</span><span class="p">)</span><span class="o">.</span><span class="n">std</span><span class="p">()</span>
+
+<span class="c1"># Rolling max/min</span>
+<span class="n">ts_df</span><span class="p">[</span><span class="s2">&quot;Sales_Max_7&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">ts_df</span><span class="p">[</span><span class="s2">&quot;Sales&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">rolling</span><span class="p">(</span><span class="n">window</span><span class="o">=</span><span class="mi">7</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">()</span>
+<span class="n">ts_df</span><span class="p">[</span><span class="s2">&quot;Sales_Min_7&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">ts_df</span><span class="p">[</span><span class="s2">&quot;Sales&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">rolling</span><span class="p">(</span><span class="n">window</span><span class="o">=</span><span class="mi">7</span><span class="p">)</span><span class="o">.</span><span class="n">min</span><span class="p">()</span>
+
+<span class="c1"># Rolling correlation</span>
+<span class="n">ts_df</span><span class="p">[</span><span class="s2">&quot;Rolling_Corr&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="n">ts_df</span><span class="p">[</span><span class="s2">&quot;Sales&quot;</span><span class="p">]</span>
+    <span class="o">.</span><span class="n">rolling</span><span class="p">(</span><span class="n">window</span><span class="o">=</span><span class="mi">14</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">corr</span><span class="p">(</span><span class="n">ts_df</span><span class="p">[</span><span class="s2">&quot;Temperature&quot;</span><span class="p">])</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="expanding-windows">
+<h3>Expanding windows<a class="headerlink" href="#expanding-windows" title="Link to this heading"></a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Cumulative statistics (expanding window)</span>
+<span class="n">ts_df</span><span class="p">[</span><span class="s2">&quot;Sales_Cumsum&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">ts_df</span><span class="p">[</span><span class="s2">&quot;Sales&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">expanding</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+<span class="n">ts_df</span><span class="p">[</span><span class="s2">&quot;Sales_Cummean&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">ts_df</span><span class="p">[</span><span class="s2">&quot;Sales&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">expanding</span><span class="p">()</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+<span class="n">ts_df</span><span class="p">[</span><span class="s2">&quot;Sales_Cummax&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">ts_df</span><span class="p">[</span><span class="s2">&quot;Sales&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">expanding</span><span class="p">()</span><span class="o">.</span><span class="n">max</span><span class="p">()</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>An expanding window starts with the first observation and grows to include all subsequent data. It is useful for running totals and cumulative averages.</p>
+</div>
+</section>
+</section>
+<section id="exponentially-weighted-moving-average-ewma">
+<h2>Exponentially Weighted Moving Average (EWMA)<a class="headerlink" href="#exponentially-weighted-moving-average-ewma" title="Link to this heading"></a></h2>
+<p>EWMA gives more weight to recent observations.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># EWMA with span=7 (equivalent to 7-day SMA)</span>
+<span class="n">ts_df</span><span class="p">[</span><span class="s2">&quot;Sales_EWMA_7&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">ts_df</span><span class="p">[</span><span class="s2">&quot;Sales&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">ewm</span><span class="p">(</span><span class="n">span</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">adjust</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+
+<span class="c1"># EWMA with alpha parameter</span>
+<span class="n">ts_df</span><span class="p">[</span><span class="s2">&quot;Sales_EWMA_alpha&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">ts_df</span><span class="p">[</span><span class="s2">&quot;Sales&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">ewm</span><span class="p">(</span><span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">adjust</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+</pre></div>
+</div>
+</section>
+<section id="time-zones">
+<h2>Time Zones<a class="headerlink" href="#time-zones" title="Link to this heading"></a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Create time-zone naive timestamp</span>
+<span class="n">ts_naive</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">(</span><span class="s2">&quot;2024-07-01 12:00:00&quot;</span><span class="p">)</span>
+
+<span class="c1"># Localize to a timezone</span>
+<span class="n">ts_utc</span> <span class="o">=</span> <span class="n">ts_naive</span><span class="o">.</span><span class="n">tz_localize</span><span class="p">(</span><span class="s2">&quot;UTC&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">ts_utc</span><span class="p">)</span>
+
+<span class="c1"># Convert to another timezone</span>
+<span class="n">ts_ny</span> <span class="o">=</span> <span class="n">ts_utc</span><span class="o">.</span><span class="n">tz_convert</span><span class="p">(</span><span class="s2">&quot;America/New_York&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">ts_ny</span><span class="p">)</span>
+
+<span class="c1"># DataFrame with timezone</span>
+<span class="n">tz_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+    <span class="s2">&quot;Timestamp&quot;</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">date_range</span><span class="p">(</span><span class="s2">&quot;2024-01-01&quot;</span><span class="p">,</span> <span class="n">periods</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">freq</span><span class="o">=</span><span class="s2">&quot;h&quot;</span><span class="p">,</span> <span class="n">tz</span><span class="o">=</span><span class="s2">&quot;UTC&quot;</span><span class="p">),</span>
+    <span class="s2">&quot;Value&quot;</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">5</span><span class="p">),</span>
+<span class="p">})</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">tz_df</span><span class="p">)</span>
+
+<span class="c1"># Convert DataFrame index to another timezone</span>
+<span class="n">tz_df</span><span class="o">.</span><span class="n">index</span> <span class="o">=</span> <span class="n">tz_df</span><span class="p">[</span><span class="s2">&quot;Timestamp&quot;</span><span class="p">]</span>
+<span class="n">tz_df_est</span> <span class="o">=</span> <span class="n">tz_df</span><span class="o">.</span><span class="n">tz_convert</span><span class="p">(</span><span class="s2">&quot;US/Eastern&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">tz_df_est</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="shift-and-lag">
+<h2>Shift and Lag<a class="headerlink" href="#shift-and-lag" title="Link to this heading"></a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Shift values (lag)</span>
+<span class="n">ts_df</span><span class="p">[</span><span class="s2">&quot;Sales_Lag_1&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">ts_df</span><span class="p">[</span><span class="s2">&quot;Sales&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">shift</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>       <span class="c1"># Previous day</span>
+<span class="n">ts_df</span><span class="p">[</span><span class="s2">&quot;Sales_Lag_7&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">ts_df</span><span class="p">[</span><span class="s2">&quot;Sales&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">shift</span><span class="p">(</span><span class="mi">7</span><span class="p">)</span>       <span class="c1"># Same day last week</span>
+
+<span class="c1"># Lead (negative shift)</span>
+<span class="n">ts_df</span><span class="p">[</span><span class="s2">&quot;Sales_Lead_1&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">ts_df</span><span class="p">[</span><span class="s2">&quot;Sales&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">shift</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>     <span class="c1"># Next day</span>
+
+<span class="c1"># Day-over-day change</span>
+<span class="n">ts_df</span><span class="p">[</span><span class="s2">&quot;Sales_Diff&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">ts_df</span><span class="p">[</span><span class="s2">&quot;Sales&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">diff</span><span class="p">()</span>
+<span class="n">ts_df</span><span class="p">[</span><span class="s2">&quot;Sales_Diff_Pct&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">ts_df</span><span class="p">[</span><span class="s2">&quot;Sales&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">pct_change</span><span class="p">()</span> <span class="o">*</span> <span class="mi">100</span>
+
+<span class="c1"># Compare to same period</span>
+<span class="n">ts_df</span><span class="p">[</span><span class="s2">&quot;Sales_Lag_1_Return&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">ts_df</span><span class="p">[</span><span class="s2">&quot;Sales&quot;</span><span class="p">]</span> <span class="o">-</span> <span class="n">ts_df</span><span class="p">[</span><span class="s2">&quot;Sales&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">shift</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span> <span class="o">/</span> <span class="n">ts_df</span><span class="p">[</span><span class="s2">&quot;Sales&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">shift</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="mi">100</span>
+</pre></div>
+</div>
+</section>
+<section id="seasonal-analysis">
+<h2>Seasonal Analysis<a class="headerlink" href="#seasonal-analysis" title="Link to this heading"></a></h2>
+<section id="extracting-date-components">
+<h3>Extracting date components<a class="headerlink" href="#extracting-date-components" title="Link to this heading"></a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ts_df</span><span class="p">[</span><span class="s2">&quot;Year&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">ts_df</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">year</span>
+<span class="n">ts_df</span><span class="p">[</span><span class="s2">&quot;Month&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">ts_df</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">month</span>
+<span class="n">ts_df</span><span class="p">[</span><span class="s2">&quot;Day&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">ts_df</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">day</span>
+<span class="n">ts_df</span><span class="p">[</span><span class="s2">&quot;DayOfWeek&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">ts_df</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">dayofweek</span>        <span class="c1"># Monday=0, Sunday=6</span>
+<span class="n">ts_df</span><span class="p">[</span><span class="s2">&quot;DayName&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">ts_df</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">day_name</span><span class="p">()</span>
+<span class="n">ts_df</span><span class="p">[</span><span class="s2">&quot;Quarter&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">ts_df</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">quarter</span>
+<span class="n">ts_df</span><span class="p">[</span><span class="s2">&quot;WeekOfYear&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">ts_df</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">isocalendar</span><span class="p">()</span><span class="o">.</span><span class="n">week</span>
+<span class="n">ts_df</span><span class="p">[</span><span class="s2">&quot;IsWeekend&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">ts_df</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">dayofweek</span> <span class="o">&gt;=</span> <span class="mi">5</span>
+</pre></div>
+</div>
+</section>
+<section id="seasonal-decomposition">
+<h3>Seasonal decomposition<a class="headerlink" href="#seasonal-decomposition" title="Link to this heading"></a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">statsmodels.tsa.seasonal</span> <span class="kn">import</span> <span class="n">seasonal_decompose</span>
+
+<span class="c1"># Requires statsmodels: pip install statsmodels</span>
+<span class="n">decomposition</span> <span class="o">=</span> <span class="n">seasonal_decompose</span><span class="p">(</span>
+    <span class="n">ts_df</span><span class="p">[</span><span class="s2">&quot;Sales&quot;</span><span class="p">],</span>
+    <span class="n">model</span><span class="o">=</span><span class="s2">&quot;additive&quot;</span><span class="p">,</span>
+    <span class="n">period</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span>  <span class="c1"># Weekly seasonality</span>
+<span class="p">)</span>
+
+<span class="n">ts_df</span><span class="p">[</span><span class="s2">&quot;Trend&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">decomposition</span><span class="o">.</span><span class="n">trend</span>
+<span class="n">ts_df</span><span class="p">[</span><span class="s2">&quot;Seasonal&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">decomposition</span><span class="o">.</span><span class="n">seasonal</span>
+<span class="n">ts_df</span><span class="p">[</span><span class="s2">&quot;Residual&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">decomposition</span><span class="o">.</span><span class="n">resid</span>
+</pre></div>
+</div>
+</section>
+<section id="group-by-seasonal-period">
+<h3>Group by seasonal period<a class="headerlink" href="#group-by-seasonal-period" title="Link to this heading"></a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Average sales by day of week</span>
+<span class="n">day_pattern</span> <span class="o">=</span> <span class="n">ts_df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">ts_df</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">dayofweek</span><span class="p">)[</span><span class="s2">&quot;Sales&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">agg</span><span class="p">([</span><span class="s2">&quot;mean&quot;</span><span class="p">,</span> <span class="s2">&quot;std&quot;</span><span class="p">,</span> <span class="s2">&quot;count&quot;</span><span class="p">])</span>
+<span class="n">day_pattern</span><span class="o">.</span><span class="n">index</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;Mon&quot;</span><span class="p">,</span> <span class="s2">&quot;Tue&quot;</span><span class="p">,</span> <span class="s2">&quot;Wed&quot;</span><span class="p">,</span> <span class="s2">&quot;Thu&quot;</span><span class="p">,</span> <span class="s2">&quot;Fri&quot;</span><span class="p">,</span> <span class="s2">&quot;Sat&quot;</span><span class="p">,</span> <span class="s2">&quot;Sun&quot;</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">day_pattern</span><span class="p">)</span>
+
+<span class="c1"># Monthly seasonal pattern</span>
+<span class="n">monthly_pattern</span> <span class="o">=</span> <span class="n">ts_df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">ts_df</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">month</span><span class="p">)[</span><span class="s2">&quot;Sales&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">monthly_pattern</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="practical-example-climate-data-analysis">
+<h2>Practical Example: Climate Data Analysis<a class="headerlink" href="#practical-example-climate-data-analysis" title="Link to this heading"></a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Generate realistic temperature data</span>
+<span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
+<span class="n">date_range</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">date_range</span><span class="p">(</span><span class="s2">&quot;2020-01-01&quot;</span><span class="p">,</span> <span class="s2">&quot;2024-12-31&quot;</span><span class="p">,</span> <span class="n">freq</span><span class="o">=</span><span class="s2">&quot;D&quot;</span><span class="p">)</span>
+
+<span class="c1"># Simulate temperature with annual seasonality and noise</span>
+<span class="n">days</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">date_range</span><span class="p">))</span>
+<span class="n">temperature</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="mi">20</span>                                          <span class="c1"># Base</span>
+    <span class="o">+</span> <span class="mi">10</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">days</span> <span class="o">/</span> <span class="mi">365</span> <span class="o">-</span> <span class="mf">1.5</span><span class="p">)</span>  <span class="c1"># Seasonal cycle</span>
+    <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">date_range</span><span class="p">))</span>     <span class="c1"># Random noise</span>
+<span class="p">)</span>
+
+<span class="n">climate</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+    <span class="s2">&quot;Temperature&quot;</span><span class="p">:</span> <span class="n">temperature</span><span class="p">,</span>
+    <span class="s2">&quot;Rainfall&quot;</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">exponential</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">date_range</span><span class="p">)),</span>
+<span class="p">},</span> <span class="n">index</span><span class="o">=</span><span class="n">date_range</span><span class="p">)</span>
+
+<span class="c1"># Annual trend</span>
+<span class="n">annual</span> <span class="o">=</span> <span class="n">climate</span><span class="o">.</span><span class="n">resample</span><span class="p">(</span><span class="s2">&quot;A&quot;</span><span class="p">)[</span><span class="s2">&quot;Temperature&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">annual</span><span class="p">)</span>
+
+<span class="c1"># 30-day rolling average</span>
+<span class="n">climate</span><span class="p">[</span><span class="s2">&quot;Temp_SMA_30&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">climate</span><span class="p">[</span><span class="s2">&quot;Temperature&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">rolling</span><span class="p">(</span><span class="mi">30</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+
+<span class="c1"># Seasonal comparison</span>
+<span class="n">climate</span><span class="p">[</span><span class="s2">&quot;Month&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">climate</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">month</span>
+<span class="n">seasonal</span> <span class="o">=</span> <span class="n">climate</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">&quot;Month&quot;</span><span class="p">)[</span><span class="s2">&quot;Temperature&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">agg</span><span class="p">([</span><span class="s2">&quot;mean&quot;</span><span class="p">,</span> <span class="s2">&quot;std&quot;</span><span class="p">,</span> <span class="s2">&quot;min&quot;</span><span class="p">,</span> <span class="s2">&quot;max&quot;</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">seasonal</span><span class="p">)</span>
+
+<span class="c1"># Extract summer months (June-August)</span>
+<span class="n">summer</span> <span class="o">=</span> <span class="n">climate</span><span class="p">[</span><span class="n">climate</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">month</span><span class="o">.</span><span class="n">isin</span><span class="p">([</span><span class="mi">6</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">8</span><span class="p">])]</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Summer mean temp: </span><span class="si">{</span><span class="n">summer</span><span class="p">[</span><span class="s1">&#39;Temperature&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">°C&quot;</span><span class="p">)</span>
+
+<span class="c1"># Year-over-year comparison</span>
+<span class="n">climate</span><span class="p">[</span><span class="s2">&quot;Year&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">climate</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">year</span>
+<span class="n">yoy</span> <span class="o">=</span> <span class="n">climate</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">&quot;Year&quot;</span><span class="p">)[</span><span class="s2">&quot;Temperature&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">agg</span><span class="p">([</span><span class="s2">&quot;mean&quot;</span><span class="p">,</span> <span class="s2">&quot;min&quot;</span><span class="p">,</span> <span class="s2">&quot;max&quot;</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">yoy</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>When analysing seasonal data, always check for the number of observations per period. Uneven sampling can introduce bias in seasonal averages.</p>
+</div>
+</section>
+<section id="performance-considerations">
+<h2>Performance Considerations<a class="headerlink" href="#performance-considerations" title="Link to this heading"></a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Use PeriodIndex for monthly analysis (more memory efficient)</span>
+<span class="n">monthly_idx</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">period_range</span><span class="p">(</span><span class="s2">&quot;2024-01&quot;</span><span class="p">,</span> <span class="n">periods</span><span class="o">=</span><span class="mi">24</span><span class="p">,</span> <span class="n">freq</span><span class="o">=</span><span class="s2">&quot;M&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">monthly_idx</span><span class="p">)</span>
+
+<span class="c1"># Downsampling large datasets with groupby + Grouper</span>
+<span class="n">large_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+    <span class="s2">&quot;value&quot;</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">1_000_000</span><span class="p">),</span>
+<span class="p">},</span> <span class="n">index</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">date_range</span><span class="p">(</span><span class="s2">&quot;2020-01-01&quot;</span><span class="p">,</span> <span class="n">periods</span><span class="o">=</span><span class="mi">1_000_000</span><span class="p">,</span> <span class="n">freq</span><span class="o">=</span><span class="s2">&quot;min&quot;</span><span class="p">))</span>
+
+<span class="c1"># Fast resample via Grouper</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">large_df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">Grouper</span><span class="p">(</span><span class="n">freq</span><span class="o">=</span><span class="s2">&quot;h&quot;</span><span class="p">))[</span><span class="s2">&quot;value&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Downsampled from </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">large_df</span><span class="p">)</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">result</span><span class="p">)</span><span class="si">}</span><span class="s2"> rows&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="summary">
+<h2>Summary<a class="headerlink" href="#summary" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Use <code class="docutils literal notranslate"><span class="pre">pd.to_datetime()</span></code> to parse date columns and <code class="docutils literal notranslate"><span class="pre">pd.date_range()</span></code> to generate date sequences</p></li>
+<li><p>Time-based indexing with <code class="docutils literal notranslate"><span class="pre">.loc[]</span></code> supports partial string matching</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">.resample()</span></code> changes frequency with aggregation (downsampling) or interpolation (upsampling)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">.rolling()</span></code> computes moving windows for averages, standard deviations, and correlations</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">.expanding()</span></code> computes cumulative statistics</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">.ewm()</span></code> provides exponentially weighted moving averages</p></li>
+<li><p>Time zones can be localised and converted with <code class="docutils literal notranslate"><span class="pre">tz_localize()</span></code> and <code class="docutils literal notranslate"><span class="pre">tz_convert()</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">.shift()</span></code> and <code class="docutils literal notranslate"><span class="pre">.diff()</span></code> create lagged and differenced series for time series modelling</p></li>
+</ul>
+</section>
+<section id="exercises">
+<h2>Exercises<a class="headerlink" href="#exercises" title="Link to this heading"></a></h2>
+<p>Using this dataset:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">pandas</span> <span class="k">as</span> <span class="nn">pd</span>
+<span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
+
+<span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
+<span class="n">idx</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">date_range</span><span class="p">(</span><span class="s2">&quot;2024-01-01&quot;</span><span class="p">,</span> <span class="n">periods</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span> <span class="n">freq</span><span class="o">=</span><span class="s2">&quot;D&quot;</span><span class="p">)</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+    <span class="s2">&quot;Sales&quot;</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">800</span><span class="p">,</span> <span class="mi">200</span><span class="p">),</span>
+    <span class="s2">&quot;Visitors&quot;</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">300</span><span class="p">,</span> <span class="mi">200</span><span class="p">),</span>
+    <span class="s2">&quot;Holiday&quot;</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">choice</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="mi">200</span><span class="p">,</span> <span class="n">p</span><span class="o">=</span><span class="p">[</span><span class="mf">0.8</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">]),</span>
+<span class="p">},</span> <span class="n">index</span><span class="o">=</span><span class="n">idx</span><span class="p">)</span>
+</pre></div>
+</div>
+<ol class="arabic simple">
+<li><p>Resample the data to weekly frequency, computing the mean for Sales and sum for Visitors</p></li>
+<li><p>Compute a 7-day rolling average for Sales and add it as a new column</p></li>
+<li><p>Calculate the day-over-day percentage change for Sales</p></li>
+<li><p>Extract the day of week, month, and quarter into separate columns</p></li>
+<li><p>Create a holiday indicator analysis — compare average Sales on holidays vs non-holidays</p></li>
+<li><p>Compute the expanding cumulative sum of Visitors</p></li>
+<li><p>Use <code class="docutils literal notranslate"><span class="pre">.shift()</span></code> to create a column showing Sales from 7 days ago, then compute the week-over-week change</p></li>
+</ol>
+</section>
+<section id="further-reading">
+<h2>Further Reading<a class="headerlink" href="#further-reading" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference external" href="https://pandas.pydata.org/docs/user_guide/timeseries.html">Pandas Time Series Documentation</a></p></li>
+<li><p><a class="reference external" href="https://pandas.pydata.org/docs/reference/api/pandas.tseries.offsets.DateOffset.html">Pandas DateOffset Reference</a></p></li>
+<li><p><a class="reference external" href="https://www.statsmodels.org/stable/generated/statsmodels.tsa.seasonal.seasonal_decompose.html">Statsmodels Seasonal Decomposition</a></p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../module10-merge-join/index.html" class="btn btn-neutral float-left" title="Module 10: Merging and Joining Data" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../module12-visualization/index.html" class="btn btn-neutral float-right" title="Module 12: Data Visualization with Pandas" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Pandas Training Course.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
