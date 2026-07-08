@@ -72,3 +72,4 @@ requirements-dev.txt
 *.pem
 *.crt
 .env.local
+.github/workflows/
