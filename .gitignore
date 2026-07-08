@@ -1,0 +1,74 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+*.egg
+*.whl
+
+# Virtual environment
+venv/
+env/
+.venv/
+.env/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+*.nbconvert/
+*/.ipynb_checkpoints/*
+
+# VS Code
+.vscode/
+*.code-workspace
+
+# IDE
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+*.log
+
+# Documentation
+book/*.pdf
+docs/_build/
+docs/_site/
+site/
+
+# Typst
+typst/target/
+
+# Data
+datasets/*.csv
+datasets/*.xlsx
+datasets/*.json
+datasets/*.parquet
+!datasets/sample_*.csv
+!datasets/sample_*.json
+
+# GitHub Pages
+docs/_site/
+
+# Coverage
+htmlcov/
+.coverage
+coverage.xml
+
+# mypy
+.mypy_cache/
+
+# pytest
+.pytest_cache/
+
+# Environment
+requirements-dev.txt
+
+# Secrets
+*.key
+*.pem
+*.crt
+.env.local

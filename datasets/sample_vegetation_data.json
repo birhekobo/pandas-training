@@ -1,0 +1,7 @@
+[
+  {"date": "2024-01-01", "ndvi": 0.45, "land_cover": "Forest", "elevation": 1200},
+  {"date": "2024-01-02", "ndvi": 0.32, "land_cover": "Grassland", "elevation": 850},
+  {"date": "2024-01-03", "ndvi": 0.12, "land_cover": "Urban", "elevation": 320},
+  {"date": "2024-01-04", "ndvi": 0.78, "land_cover": "Forest", "elevation": 1800},
+  {"date": "2024-01-05", "ndvi": 0.08, "land_cover": "Urban", "elevation": 150}
+]

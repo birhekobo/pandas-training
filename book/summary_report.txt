@@ -1,0 +1,17 @@
+============================================================
+CAPSTONE PROJECT SUMMARY
+============================================================
+Dataset: 5000 records from 2015-01-01 to 2028-09-08
+Regions: East, North, South, West
+Crops: Maize, Rice, Soybean, Wheat
+
+Key Findings:
+  - Best performing region: West
+  - Best performing crop: Maize
+  - Strongest positive correlate with yield: Fertilizer_kg
+  - Average yield: 6.54 tons/ha
+  - Average temperature: 25.1°C
+  - Average rainfall: 5.1 mm
+
+Visualizations saved in the book/ directory.
+============================================================
